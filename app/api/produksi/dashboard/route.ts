@@ -93,19 +93,15 @@ export async function GET(req: NextRequest) {
     const akhir = `${bulan}-${String(hariBulan).padStart(2, '0')}`
 
     const kolomDasar = 'tanggal, shift, kode_unit, tipe_unit, nama_operator, hm_awal, hm_akhir, hm_total, hm_over, standby, pa, ma, ua, catatan'
-    let { data: rows, error } = await supabaseAdmin
-      .from('ts_opt')
-      .select(kolomDasar + ', no_opt, bd_jam')
+    // Cast query hasil karena generated Supabase types belum mencakup tabel legacy ts_opt.
+    const tsOptQuery = (columns: string) => (supabaseAdmin.from('ts_opt') as any)
+      .select(columns)
       .eq('site', site)
       .gte('tanggal', awal)
       .lte('tanggal', akhir)
+    let { data: rows, error } = await tsOptQuery(kolomDasar + ', no_opt, bd_jam')
     if (error && /no_opt|bd_jam|column/i.test(error.message || '')) {
-      ;({ data: rows, error } = await supabaseAdmin
-        .from('ts_opt')
-        .select(kolomDasar)
-        .eq('site', site)
-        .gte('tanggal', awal)
-        .lte('tanggal', akhir))
+      ;({ data: rows, error } = await tsOptQuery(kolomDasar))
     }
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
@@ -576,6 +572,7 @@ export async function POST(req: NextRequest) {
     const roles: string[] = session.roles || []
     const boleh = session.is_super_admin || roles.some((r) => ROLE_KELOLA.includes(r))
     if (!boleh) return NextResponse.json({ error: 'Hanya HR/Admin yang bisa mengubah target' }, { status: 403 })
+    const actorNrp = session.nrp
 
     const body = await req.json()
     const site = String(body?.site || 'PPA-MLP')
@@ -599,7 +596,7 @@ export async function POST(req: NextRequest) {
         return supabaseAdmin.from('ts_target').update(payload).eq('id', (ada as any).id)
       }
       return supabaseAdmin.from('ts_target').insert({
-        ...payload, site, bulan, dibuat_oleh: String(session.nrp),
+        ...payload, site, bulan, dibuat_oleh: String(actorNrp),
       })
     }
 

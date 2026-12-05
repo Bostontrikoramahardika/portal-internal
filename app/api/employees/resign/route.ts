@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
   if (!auth.ok) return NextResponse.json({ error: auth.message }, { status: auth.status })
   const session = auth.session
 
-  const canResign = session.is_super_admin || RESIGN_ROLES.includes(session.role)
+  const canResign = session.is_super_admin || (session.roles || []).some((role) => RESIGN_ROLES.includes(role))
   if (!canResign) {
     return NextResponse.json({ error: 'Tidak punya izin' }, { status: 403 })
   }
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Cek scope
-  if (['hr_site','pjo_site'].includes(session.role)) {
+  if ((session.roles || []).some((role) => ['hr_site','pjo_site'].includes(role))) {
     const { data: emp } = await supabaseAdmin
       .from('employees').select('site').eq('nrp', nrp).single()
     if (!emp || emp.site !== session.site) {
@@ -55,7 +55,7 @@ export async function DELETE(req: NextRequest) {
   if (!auth.ok) return NextResponse.json({ error: auth.message }, { status: auth.status })
   const session = auth.session
 
-  if (!session.is_super_admin && !['hr_ho','hr_site','pjo_site'].includes(session.role)) {
+  if (!session.is_super_admin && !(session.roles || []).some((role) => ['hr_ho','hr_site','pjo_site'].includes(role))) {
     return NextResponse.json({ error: 'Tidak punya izin' }, { status: 403 })
   }
 

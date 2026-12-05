@@ -23,7 +23,7 @@ interface Day {
   unit?: string | null
   hm_awal?: any
   hm_akhir?: any
-  hm_total?: number | null
+  hm_total?: number | string | null
 }
 interface Row {
   nrp: string; nama: string; jabatan: string; departemen: string
@@ -39,6 +39,9 @@ interface Row {
     kompensasi_keterangan?: string | null
     kompensasi_oleh?: string | null
     kompensasi_menunggu?: number
+    jam_lembur?: number
+    lembur_menunggu?: number
+    lembur?: number
   }
 }
 interface Group { departemen: string; rows: Row[] }

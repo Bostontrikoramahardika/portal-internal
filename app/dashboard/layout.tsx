@@ -14,13 +14,31 @@ import MenuTabs from '@/app/components/MenuTabs'
 import { AuthProvider } from '@/app/lib/AuthContext'
 
 import { BTM_APP_NAME, BTM_APP_SHORT } from '@/app/lib/design-system'
+
+type SidebarMenu = {
+  menu_key: string
+  menu_label?: string
+  menu_icon?: string
+  menu_group?: string
+  sort_order?: number
+  parent_menu_key?: string | null
+  nav_tab?: string
+  href?: string
+  [key: string]: unknown
+}
+
+type SidebarGroup = {
+  judul: string
+  urut: number
+  items: SidebarMenu[]
+}
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user } = useAuth()
   const rawPathname = usePathname()
   const pathname = rawPathname || ''
   const router = useRouter()
   const searchParams = useSearchParams()
-  const [menus, setMenus] = useState<any[]>([])
+  const [menus, setMenus] = useState<SidebarMenu[]>([])
   const [loadingMenus, setLoadingMenus] = useState<boolean>(true)
 
   // ═══════════════════════════════════════════════
@@ -173,7 +191,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     currentUser?.jabatan || currentUser?.posisi || currentUser?.position || ''
   ).trim()
 
-  const rapikanJudul = (g) => {
+  const rapikanJudul = (g: unknown) => {
     const t = String(g || '').trim()
     if (!t) return 'Lainnya'
     if (t === t.toUpperCase() || t === t.toLowerCase()) {
@@ -214,8 +232,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   })()
 
   const grupSidebar = (() => {
-    const peta = new Map()
-    ;(menusLengkap || []).forEach((m) => {
+    const peta = new Map<string, SidebarGroup>()
+    ;(menusLengkap || []).forEach((m: SidebarMenu) => {
       if (!m || !m.menu_key) return
       if (m.parent_menu_key) return
       if (m.menu_key === 'kelola_karyawan') return
@@ -224,16 +242,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       const k = grup.trim().toLowerCase()
       if (!peta.has(k)) peta.set(k, { judul: rapikanJudul(grup), urut: Number(m.sort_order) || 0, items: [] })
       const g = peta.get(k)
+      if (!g) return
       g.urut = Math.min(g.urut, Number(m.sort_order) || 0)
-      if (!g.items.some((x) => x.menu_key === m.menu_key)) g.items.push(m)
+      if (!g.items.some((x: SidebarMenu) => x.menu_key === m.menu_key)) g.items.push(m)
     })
     return Array.from(peta.values())
-      .map((g) => ({ ...g, items: g.items.sort((x, y) => (Number(x.sort_order)||0) - (Number(y.sort_order)||0)) }))
-      .filter((g) => g.items.length > 0)
-      .sort((x, y) => x.urut - y.urut || x.judul.localeCompare(y.judul))
+      .map((g: SidebarGroup) => ({ ...g, items: g.items.sort((x: SidebarMenu, y: SidebarMenu) => (Number(x.sort_order)||0) - (Number(y.sort_order)||0)) }))
+      .filter((g: SidebarGroup) => g.items.length > 0)
+      .sort((x: SidebarGroup, y: SidebarGroup) => x.urut - y.urut || x.judul.localeCompare(y.judul))
   })()
 
-  const itemAktif = (item: any) => {
+  const itemAktif = (item: SidebarMenu) => {
     const href = item.href || '/dashboard?menu=' + item.menu_key
     const cur = searchParams ? searchParams.get('menu') : null
     const im = href.includes('menu=') ? href.split('menu=')[1]?.split('&')[0] : null
@@ -241,7 +260,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }
   const [grupBuka, setGrupBuka] = useState<string>('')
   useEffect(() => {
-    const g = grupSidebar.find((gr: any) => gr.items.some((it: any) => itemAktif(it)))
+    const g = grupSidebar.find((gr: SidebarGroup) => gr.items.some((it: SidebarMenu) => itemAktif(it)))
     if (g) setGrupBuka((b) => b || g.judul)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, searchParams, menus])
@@ -396,7 +415,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   </svg>
                 </button>
                 {buka && <div className="mt-1 space-y-0.5 pl-1">
-                {grup.items.map((item) => {
+                {grup.items.map((item: SidebarMenu) => {
                   const label = String(item.menu_label || item.menu_key).replace(/^[^A-Za-z0-9(]+/, '')
                   const href = item.href || '/dashboard?menu=' + item.menu_key
                   const cur = searchParams ? searchParams.get('menu') : null

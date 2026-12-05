@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Pemeriksaan sebelum rilis
+
+Gunakan Node.js 22.13.0 atau lebih baru. Sebelum perubahan dibagikan atau dirilis, jalankan dari folder proyek:
+
+```bash
+npm ci
+npm run doctor
+```
+
+`doctor` memeriksa tautan halaman internal, kesalahan TypeScript, lalu build produksi. Jika salah satu pemeriksaan gagal, jangan rilis dulu; perbaiki file dan jalankan kembali. Build pemeriksaan memakai nilai Supabase dummy dan tidak tersambung ke database produksi.
+
+Workflow GitHub juga menjalankan pemeriksaan ini pada pull request. Agar perubahan gagal tidak bisa masuk ke `main`, aktifkan branch protection dan wajibkan status check **Typecheck and production build**. Uji juga Preview deployment sebelum mengubah aplikasi produksi.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

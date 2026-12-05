@@ -13,7 +13,7 @@ const ADMIN_ROLES = [
 // ============================================
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const auth = await requireAuth(req)
   if (!auth.ok) return NextResponse.json({ error: auth.message }, { status: auth.status })
@@ -26,7 +26,7 @@ export async function GET(
     return NextResponse.json({ error: 'Akses ditolak' }, { status: 403 })
   }
 
-  const { id } = params
+  const { id } = await params
   const { searchParams } = new URL(req.url)
   const filter_status = searchParams.get('status') || '' // success|failed|no_parts
 
@@ -81,7 +81,7 @@ export async function GET(
 // ============================================
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const auth = await requireAuth(req)
   if (!auth.ok) return NextResponse.json({ error: auth.message }, { status: auth.status })
@@ -94,7 +94,7 @@ export async function PATCH(
     return NextResponse.json({ error: 'Tidak punya akses edit' }, { status: 403 })
   }
 
-  const { id } = params
+  const { id } = await params
   const body = await req.json()
   const { action, notes } = body
 
@@ -139,7 +139,7 @@ export async function PATCH(
 // ============================================
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const auth = await requireAuth(req)
   if (!auth.ok) return NextResponse.json({ error: auth.message }, { status: auth.status })
@@ -154,7 +154,7 @@ export async function DELETE(
     }, { status: 403 })
   }
 
-  const { id } = params
+  const { id } = await params
 
   // Cek upload ada
   const { data: upload } = await supabaseAdmin

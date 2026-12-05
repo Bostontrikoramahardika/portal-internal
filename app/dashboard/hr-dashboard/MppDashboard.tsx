@@ -151,7 +151,7 @@ export default function MppDashboard() {
   const [planTahun, setPlanTahun] = useState<any[]>([])
 
   const token = () => (typeof window !== 'undefined' ? localStorage.getItem('btm_session_token_v1') || '' : '')
-  const hdr = () => {
+  const hdr = (): Record<string, string> => {
     const t = token()
     return t ? { Authorization: `Bearer ${t}` } : {}
   }

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "typecheck": "tsc --noEmit",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -13,7 +14,9 @@
     "debug:image": "ts-node --project scripts/tsconfig.json scripts/debug-image.ts",
     "debug:upload": "ts-node --project scripts/tsconfig.json scripts/debug-upload.ts",
     "fix:units": "ts-node --project scripts/tsconfig.json scripts/fix-unit-codes.ts",
-    "process:partbook": "ts-node --project scripts/tsconfig.json scripts/process-partbook.ts"
+    "process:partbook": "ts-node --project scripts/tsconfig.json scripts/process-partbook.ts",
+    "check:routes": "node scripts/check-page-links.mjs",
+    "doctor": "node scripts/doctor.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.1",
@@ -59,5 +62,8 @@
   "optionalDependencies": {
     "@next/swc-wasm-nodejs": "^16.2.9",
     "@next/swc-win32-x64-msvc": "^16.2.9"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

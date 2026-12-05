@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { getSession } from '../../../lib/auth'
+import { requireAuth } from '../../../lib/auth'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -11,8 +11,9 @@ const MAX_SIZE = 5 * 1024 * 1024 // 5MB
 const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'application/pdf']
 
 export async function POST(req: NextRequest) {
-  const session = await getSession()
-  if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const auth = await requireAuth(req)
+  if (!auth.ok) return NextResponse.json({ error: auth.message }, { status: auth.status })
+  const session = auth.session!
 
   // Cek role HRGA
   const { data: roleData } = await supabase
@@ -82,8 +83,9 @@ export async function POST(req: NextRequest) {
 
 // DELETE foto
 export async function DELETE(req: NextRequest) {
-  const session = await getSession()
-  if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const auth = await requireAuth(req)
+  if (!auth.ok) return NextResponse.json({ error: auth.message }, { status: auth.status })
+  const session = auth.session!
 
   const { data: roleData } = await supabase
     .from('roles')
