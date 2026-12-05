@@ -234,7 +234,7 @@ function AccordionDetail({
           Timeline
         </button>
         <button
-          onClick={() => onNavigate(`/dashboard/monitoring-mcu/${lastMcu?.id || 'new'}?input=1&nrp=${row.nrp}`)}
+          onClick={() => onNavigate(`/dashboard/monitoring-mcu/new?nrp=${encodeURIComponent(row.nrp)}`)}
           className="flex items-center gap-1.5 px-3 py-2 bg-emerald-100 text-emerald-700 rounded-xl text-xs font-bold hover:bg-emerald-200 transition-colors"
         >
           <Plus className="w-3.5 h-3.5" />

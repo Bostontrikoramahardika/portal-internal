@@ -13,7 +13,7 @@ export async function GET(
   const { fileId } = await params
 
   try {
-    const authClient = await getAuthClient()
+    const authClient = getOAuth2Client()
     const drive = google.drive({ version: 'v3', auth: authClient })
 
     // Ambil metadata

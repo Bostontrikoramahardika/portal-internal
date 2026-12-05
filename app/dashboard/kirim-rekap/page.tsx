@@ -150,7 +150,10 @@ export default function KirimRekapPage() {
   }
 
   function setNom(nrp: string, k: 'lembur' | 'piket' | 'jmlPiket' | 'jmlLembur', v: number) {
-    setNominal((s) => ({ ...s, [nrp]: { lembur: 0, piket: 0, jmlPiket: 0, ...(s[nrp] || {}), [k]: v } }))
+    setNominal((s) => {
+      const current = s[nrp] || { lembur: 0, piket: 0, jmlPiket: 0 }
+      return { ...s, [nrp]: { ...current, [k]: v } }
+    })
   }
 
   function jmlLemburDipakai(r: any) {

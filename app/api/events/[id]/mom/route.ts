@@ -7,17 +7,18 @@ import { getSession } from '@/app/lib/auth'
 // ══════════════════════════════════════════════
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const token = request.cookies.get('session_token')?.value
   if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const session = await getSession(token)
   if (!session) return NextResponse.json({ error: 'Session expired' }, { status: 401 })
+  const { id } = await params
 
   const { data, error } = await supabaseAdmin
     .from('event_mom')
     .select('*')
-    .eq('event_id', params.id)
+    .eq('event_id', id)
     .order('no_urut', { ascending: true })
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
@@ -29,12 +30,13 @@ export async function GET(
 // ══════════════════════════════════════════════
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const token = request.cookies.get('session_token')?.value
   if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const session = await getSession(token)
   if (!session) return NextResponse.json({ error: 'Session expired' }, { status: 401 })
+  const { id } = await params
 
   const body = await request.json()
   const { topik, action_item, disampaikan_oleh, due_date, pic, status, catatan } = body
@@ -47,7 +49,7 @@ export async function POST(
   const { data: existing } = await supabaseAdmin
     .from('event_mom')
     .select('no_urut')
-    .eq('event_id', params.id)
+    .eq('event_id', id)
     .order('no_urut', { ascending: false })
     .limit(1)
 
@@ -56,7 +58,7 @@ export async function POST(
   const { data, error } = await supabaseAdmin
     .from('event_mom')
     .insert({
-      event_id: params.id,
+      event_id: id,
       no_urut: nextNo,
       topik: topik.trim(),
       action_item: action_item?.trim() || null,

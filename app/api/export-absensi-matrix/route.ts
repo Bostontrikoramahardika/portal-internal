@@ -62,7 +62,7 @@ export async function GET(request: NextRequest) {
     // Aplikasi memakai getSiteDate(); Excel harus sama supaya batas hari kosong identik.
     const todaySite = (() => {
       try {
-        const tz = String((session as any)?.timezone || session?.site_timezone || 'Asia/Makassar')
+        const tz = String((session as any)?.timezone || 'Asia/Makassar')
         return new Intl.DateTimeFormat('en-CA', {
           timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
         }).format(new Date())

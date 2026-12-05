@@ -7,12 +7,13 @@ import { getSession } from '@/app/lib/auth'
 // ══════════════════════════════════════════════
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string; momId: string } }
+  { params }: { params: Promise<{ id: string; momId: string }> }
 ) {
   const token = request.cookies.get('session_token')?.value
   if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const session = await getSession(token)
   if (!session) return NextResponse.json({ error: 'Session expired' }, { status: 401 })
+  const { id, momId } = await params
 
   const body = await request.json()
   const { topik, action_item, disampaikan_oleh, due_date, pic, status, catatan } = body
@@ -32,8 +33,8 @@ export async function PUT(
       status: status || 'OPEN',
       catatan: catatan?.trim() || null,
     })
-    .eq('id', params.momId)
-    .eq('event_id', params.id)
+    .eq('id', momId)
+    .eq('event_id', id)
     .select()
     .single()
 
@@ -46,18 +47,19 @@ export async function PUT(
 // ══════════════════════════════════════════════
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string; momId: string } }
+  { params }: { params: Promise<{ id: string; momId: string }> }
 ) {
   const token = request.cookies.get('session_token')?.value
   if (!token) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const session = await getSession(token)
   if (!session) return NextResponse.json({ error: 'Session expired' }, { status: 401 })
+  const { id, momId } = await params
 
   const { error } = await supabaseAdmin
     .from('event_mom')
     .delete()
-    .eq('id', params.momId)
-    .eq('event_id', params.id)
+    .eq('id', momId)
+    .eq('event_id', id)
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return NextResponse.json({ ok: true })

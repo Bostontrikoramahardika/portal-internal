@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
     .not('site', 'is', null)
     .order('site')
 
-  if (SITE_SCOPED_ROLES.includes(session.role) && session.site) {
+  if ((session.roles || []).some((role) => SITE_SCOPED_ROLES.includes(role)) && session.site) {
     query = query.eq('site', session.site)
   }
 

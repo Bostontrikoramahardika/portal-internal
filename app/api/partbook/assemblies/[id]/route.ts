@@ -9,7 +9,7 @@ import { requireAuth } from '@/app/lib/auth'
 // ============================================
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const auth = await requireAuth(req)
   if (!auth.ok) return NextResponse.json({ error: auth.message }, { status: auth.status })
@@ -24,7 +24,7 @@ export async function PATCH(
     return NextResponse.json({ error: 'Tidak punya akses edit assembly' }, { status: 403 })
   }
 
-  const { id } = params
+  const { id } = await params
   const body = await req.json()
   const { assembly_name } = body
 
@@ -56,7 +56,7 @@ export async function PATCH(
 // ============================================
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const auth = await requireAuth(req)
   if (!auth.ok) return NextResponse.json({ error: auth.message }, { status: auth.status })
@@ -73,7 +73,7 @@ export async function DELETE(
     }, { status: 403 })
   }
 
-  const { id } = params
+  const { id } = await params
 
   // Hapus items dulu
   await supabaseAdmin

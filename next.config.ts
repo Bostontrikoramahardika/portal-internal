@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  // Jangan mengabaikan error TypeScript: build harus gagal jika tipe tidak valid.
 
   // Existing: pdfjs-dist di-external supaya tidak dibundle
   serverExternalPackages: ['pdfjs-dist'],
