@@ -1,4 +1,5 @@
 'use client'
+import { logError, logWarn } from '@/app/lib/log';
 
 import { useEffect, useMemo, useState } from 'react'
 
@@ -7,7 +8,9 @@ function hdr() {
   try {
     const t = localStorage.getItem('btm_session_token_v1')
     if (t) h['Authorization'] = 'Bearer ' + t
-  } catch {}
+  } catch (err) {
+    logWarn('LemburPanel:read-session-token', err)
+  }
   return h
 }
 const bulanIni = () => new Date().toISOString().slice(0, 7)
@@ -46,7 +49,9 @@ export default function LemburPanel() {
       setRows(d?.rows || [])
       setRingkas(d?.ringkasan || null)
       setBolehEdit(Boolean(d?.boleh_edit))
-    } catch {}
+    } catch (err) {
+      logError('LemburPanel:load-rows', err)
+    }
     setMuat(false)
   }
 

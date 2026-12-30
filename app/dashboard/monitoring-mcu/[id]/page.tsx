@@ -5,6 +5,7 @@
 // Fix: tambah section Upload Surat Rujukan per temuan (HR)
 import { useState, useEffect, use, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import { toMcuDownloadUrl } from '@/app/lib/drive-url'
 import {
   ArrowLeft, HeartPulse, Plus, Trash2, CheckCircle,
   XCircle, Clock, Download, Upload, Loader2, AlertCircle,
@@ -194,7 +195,7 @@ function RujukanSection({
           <div className="flex items-center gap-2 mb-2">
             <FileText className="w-4 h-4 text-blue-600" />
             <a
-              href={finding.rujukan_file_url!}
+              href={toMcuDownloadUrl(finding.rujukan_file_url)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs text-blue-700 font-semibold hover:underline flex-1 truncate"
@@ -479,7 +480,7 @@ export default function DetailMcuPage({ params }: { params: Promise<{ id: string
 
           {mcu.foto_catatan_url && (
             <a
-              href={mcu.foto_catatan_url}
+              href={toMcuDownloadUrl(mcu.foto_catatan_url)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 flex items-center gap-2 text-[#003D79] font-bold text-sm hover:underline"
@@ -579,7 +580,7 @@ export default function DetailMcuPage({ params }: { params: Promise<{ id: string
                         📥 Bukti Follow Up dari Karyawan
                       </div>
                       <a
-                        href={f.followup_file_url}
+                        href={toMcuDownloadUrl(f.followup_file_url)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-sm text-orange-700 font-semibold hover:underline"

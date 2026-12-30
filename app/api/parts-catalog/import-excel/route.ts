@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import ExcelJS from 'exceljs'
 import { requireSuperAdmin } from '@/app/lib/auth'
 import { supabaseAdmin } from '@/app/lib/supabase'
-import { uploadFile } from '@/app/lib/gdrive'
+import { uploadFilePublic } from '@/app/lib/gdrive'
 
 export const runtime = 'nodejs'
 export const maxDuration = 300 // 5 menit
@@ -210,8 +210,8 @@ export async function POST(req: NextRequest) {
         if (img) {
           const mime = (img.ext === 'jpg' || img.ext === 'jpeg') ? 'image/jpeg' : 'image/png'
           const fileName = `[ASM]_${unit_code}_${idx+1}_${assemblyName.substring(0,30)}.${img.ext}`
-          // FIX: Gunakan (uploadFile as any) untuk memaksa uploadFile menerima buffer tanpa error TS
-          imageDrive = await (uploadFile as any)(fileName, mime, img.buffer)
+          // FASE 0: gambar catalog memang publik (ditampilkan via thumbnail Drive) -> uploadFilePublic eksplisit
+          imageDrive = await (uploadFilePublic as any)(fileName, mime, img.buffer)
         }
 
         const { data: asm, error: asmErr } = await supabaseAdmin.from('parts_assemblies').insert({

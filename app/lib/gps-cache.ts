@@ -1,3 +1,4 @@
+import { logWarn } from './log';
 // app/lib/gps-cache.ts v2.0 — FAST GPS with 3-layer strategy
 // Layer 1: Cache (< 5 menit) → INSTANT
 // Layer 2: Low accuracy (WiFi/Cell) → 2-5 detik
@@ -51,7 +52,9 @@ export function setCachedGps(lat: number, lng: number, accuracy: number, source?
     sessionStorage.setItem(CACHE_KEY, JSON.stringify(data))
     // Persist juga di localStorage untuk fallback
     localStorage.setItem(CACHE_KEY_PERSIST, JSON.stringify(data))
-  } catch {}
+  } catch (err) {
+    logWarn('gps-cache:save-coords', err)
+  }
 }
 
 export function clearGpsCache() {

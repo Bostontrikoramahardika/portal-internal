@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireSuperAdmin } from '@/app/lib/auth'
-import { uploadFile } from '@/app/lib/gdrive'
+import { uploadFilePublic } from '@/app/lib/gdrive'
 import { supabaseAdmin } from '@/app/lib/supabase'
 
 export async function POST(request: NextRequest) {
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     const arrayBuffer = await file.arrayBuffer()
     const buffer = Buffer.from(arrayBuffer)
 
-    const driveResult = await uploadFile(file.name, file.type, buffer)
+    const driveResult = await uploadFilePublic(file.name, file.type, buffer)
 
     const { data, error: dbError } = await supabaseAdmin
       .from('parts_book')

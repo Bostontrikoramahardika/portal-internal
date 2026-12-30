@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 import React, { useState, useEffect, Suspense } from 'react'
 import Link from 'next/link'
@@ -54,7 +55,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         const parsed = JSON.parse(cached)
         setUserData(parsed.user || parsed)
       }
-    } catch (e) {}
+    } catch (e) {
+      logWarn('dashboard-layout:parse-cached-user', e)
+    }
 
     async function loadFreshUser() {
       try {
@@ -144,7 +147,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id: item.id })
         })
-      } catch {}
+      } catch (err) {
+        logWarn('dashboard-layout:mark-notification-read', err)
+      }
     }
     
     setIsNotifOpen(false)
@@ -160,7 +165,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         body: JSON.stringify({ all: true })
       })
       fetchNotif()
-    } catch {}
+    } catch (err) {
+      logWarn('dashboard-layout:mark-all-notifications-read', err)
+    }
   }
 
   async function handleLogout() {
@@ -172,11 +179,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         localStorage.removeItem('btm_menus_v1')
         localStorage.removeItem('btm_menus_time_v1')
       }
-    } catch {}
+    } catch (err) {
+      logWarn('dashboard-layout:clear-storage-on-logout', err)
+    }
 
     try { 
       await fetch('/api/auth/logout', { method: 'POST' }) 
-    } catch {}
+    } catch (err) {
+      logWarn('dashboard-layout:logout-request', err)
+    }
 
     router.push('/')
   }

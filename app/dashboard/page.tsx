@@ -1,4 +1,5 @@
 'use client';
+import { logWarn } from '@/app/lib/log';
 import ApprovalCenterExact from './components/ApprovalCenterExact';
 import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
@@ -248,7 +249,9 @@ useEffect(() => {
       try {
         const cached = localStorage.getItem(`btm_data_cache_${menuKey}`)
         if (cached) cachedData = JSON.parse(cached)
-      } catch {}
+      } catch (err) {
+        logWarn('dashboard-home:parse-cached-menu-data', err)
+      }
     }
     
     // ✨ KALAU OFFLINE → langsung pakai cache, jangan fetch
@@ -277,7 +280,9 @@ useEffect(() => {
       if (typeof window !== 'undefined') {
         try {
           localStorage.setItem(`btm_data_cache_${menuKey}`, JSON.stringify(json))
-        } catch {}
+        } catch (err) {
+          logWarn('dashboard-home:cache-menu-data', err)
+        }
       }
     } catch { 
       // ✨ Fetch gagal (network error) → cek cache lagi
@@ -741,14 +746,18 @@ function AbsensiClockView({ title }: any) {
           serverStatus = await res.json()
           try {
             localStorage.setItem('btm_attendance_status_v1', JSON.stringify(serverStatus))
-          } catch {}
+          } catch (err) {
+            logWarn('dashboard-home:cache-attendance-status', err)
+          }
         }
       } catch (err) {
         console.warn('[loadStatus] Offline, pakai cache')
         try {
           const cached = localStorage.getItem('btm_attendance_status_v1')
           if (cached) serverStatus = JSON.parse(cached)
-        } catch {}
+        } catch (err) {
+          logWarn('dashboard-home:parse-cached-attendance-status', err)
+        }
       }
 
       const merged: any = serverStatus || { today: null, site: null }

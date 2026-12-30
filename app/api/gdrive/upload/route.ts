@@ -46,6 +46,7 @@ export async function POST(req: NextRequest) {
     const buffer = Buffer.from(arrayBuffer);
 
     const fileName = customName || file.name;
+    // FASE 0: uploadFile sekarang PRIVATE secara default (tidak lagi auto-public)
     const result = await uploadFile(
       fileName,
       file.type || 'application/octet-stream',

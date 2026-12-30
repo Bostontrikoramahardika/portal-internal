@@ -1,3 +1,4 @@
+import { logWarn } from '@/app/lib/log';
 // app/api/crud/route.ts
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -178,7 +179,9 @@ export async function DELETE(req: NextRequest) {
         const body = await req.json()
         table = table || body.table || ''
         id = id || body.id || ''
-      } catch {}
+      } catch (err) {
+        logWarn('api/crud:parse-request-body', err)
+      }
     }
     
     if (!ALLOWED_TABLES.includes(table)) {

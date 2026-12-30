@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 
 import { useState, useEffect, Suspense } from 'react'
@@ -70,7 +71,9 @@ function KelolaUnitContent() {
           setSiteList(d.data || [])
           if (!site && d.data?.length > 0) setSite(d.data[0])
         }
-      } catch {}
+      } catch (err) {
+        logWarn('kelola-unit:load-site-list', err)
+      }
     })()
   }, [])
 

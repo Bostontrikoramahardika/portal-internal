@@ -1,3 +1,4 @@
+import { logError } from './log';
 import { supabaseAdmin } from '@/app/lib/supabase'
 
 const SUPER_ADMIN_NRP = '0530224'
@@ -592,7 +593,9 @@ export async function resolveCorrectionApprover(args: {
       .maybeSingle()
     jabatan = String((profil as any)?.jabatan || '').toLowerCase()
     departemen = String((profil as any)?.departemen || '').toLowerCase()
-  } catch { }
+  } catch (err) {
+    logError('attendance-corrections:load-requester-profile', err)
+  }
   const kePlant =
     departemen.includes('plant') || /mekanik|mechanic|welder|tyre|electric|helper/.test(jabatan)
 
@@ -1141,7 +1144,9 @@ export async function createCorrectionRequest(input: CreateCorrectionInput) {
         data: { correction_id: (data as any)?.id || null },
       })
     }
-  } catch { }
+  } catch (err) {
+    logError('attendance-corrections:create-notification', err)
+  }
 
   const enriched = await enrichCorrections(
     [data as CorrectionRow],

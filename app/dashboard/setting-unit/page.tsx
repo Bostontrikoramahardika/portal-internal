@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 
 import { useState, useEffect, useRef } from 'react'
@@ -77,7 +78,9 @@ export default function SettingUnitPage() {
           setSiteList(d.data || [])
           if (!site && d.data?.length > 0) setSite(d.data[0])
         }
-      } catch {}
+      } catch (err) {
+        logWarn('setting-unit:load-site-list', err)
+      }
     })()
   }, [])
 

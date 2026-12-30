@@ -1,4 +1,5 @@
 'use client';
+import { logWarn } from '@/app/lib/log';
 
 // ============================================================
 // NAVIGASI BAWAH - 100% DARI DATABASE (tabel menus via /api/menus)
@@ -119,7 +120,9 @@ export default function MobileBottomNav({ menus = [] }: MobileBottomNavProps) {
     try {
       const { clearAuthCache } = await import('@/app/lib/auth-cache');
       clearAuthCache();
-    } catch {}
+    } catch (err) {
+      logWarn('MobileBottomNav:clear-auth-cache-on-logout', err)
+    }
     try {
       if (typeof window !== 'undefined') {
         localStorage.removeItem('btm_session_token_v1');
@@ -128,10 +131,14 @@ export default function MobileBottomNav({ menus = [] }: MobileBottomNavProps) {
         localStorage.removeItem('btm_menus_v1');
         localStorage.removeItem('btm_menus_time_v1');
       }
-    } catch {}
+    } catch (err) {
+      logWarn('MobileBottomNav:clear-local-storage-on-logout', err)
+    }
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
-    } catch {}
+    } catch (err) {
+      logWarn('MobileBottomNav:logout-request', err)
+    }
     window.location.href = '/';
   }
 

@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 
 import React, { useState, useEffect } from 'react';
@@ -361,7 +362,9 @@ export default function FormInspeksiPage() {
       try {
         const token = localStorage.getItem('btm_session_token_v1');
         if (token) authHeaders['Authorization'] = 'Bearer ' + token;
-      } catch {}
+      } catch (err) {
+        logWarn('plant-inspeksi:read-session-token', err)
+      }
 
       const res = await fetch('/api/plant/inspeksi', {
         method: 'POST',

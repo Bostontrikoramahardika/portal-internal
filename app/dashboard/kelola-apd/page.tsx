@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 
 // app/dashboard/kelola-apd/page.tsx — v2.0 (6 tab lengkap)
@@ -153,7 +154,9 @@ export default function KelolaApdPage() {
         ? parsed.roles.map((r: any) => String(r || '').toLowerCase())
         : [String(parsed.role || '').toLowerCase()]
       setIsPlantTeam(roleList.includes('plant_team'))
-    } catch {}
+    } catch (err) {
+      logWarn('kelola-apd:parse-cached-user', err)
+    }
   }, [])
 
   const [activeTab, setActiveTab] = useState<Tab>('verifikasi')
@@ -975,7 +978,9 @@ function TabDistribusi() {
         nrp: e.nrp, name: e.name, site: e.site, departemen: e.departemen || e.department
       }))
       setRows(prev => prev.map((r, i) => i === rowIdx ? { ...r, empResults: emps, showEmpDrop: true } : r))
-    } catch { }
+    } catch (err) {
+      logWarn('kelola-apd:search-employees', err)
+    }
   }
 
   const selectEmp = (emp: Employee, rowIdx: number) => {
@@ -1288,7 +1293,9 @@ function TabStok() {
       setSummary(sj.data || [])
       setLog(lj.data || [])
       setMasterList(mj.data || [])
-    } catch { }
+    } catch (err) {
+      logWarn('kelola-apd:load-data', err)
+    }
     setLoading(false)
   }
 

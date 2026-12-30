@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 import HeroBanner from '@/app/components/ui/HeroBanner'
 
 
@@ -57,7 +58,9 @@ export default function SheFormView({ jenis }: { jenis: 'INSPEKSI' | 'OBSERVASI'
       const res = await fetch(`/api/she?mode=list&jenis=${jenis}&bulan=${bulan}&tahun=${tahun}`)
       const j = await res.json()
       if (res.ok) { setRiwayat(j.rows || []); setStat(j.stats || {}) }
-    } catch { }
+    } catch (err) {
+      logWarn('SheFormView:load-riwayat', err)
+    }
   }
 
   const form = forms.find((f) => f.id === formId)
@@ -431,7 +434,9 @@ function DetailLaporan({ data, onClose, onVerified }: any) {
       if (o && typeof o === 'object') {
         return Object.entries(o).map(([k, v]) => `${k}: ${v}`).join(' • ')
       }
-    } catch { }
+    } catch (err) {
+      logWarn('SheFormView:format-json-display', err)
+    }
     return h
   }
 
@@ -526,7 +531,9 @@ function hasilRapi(h: string) {
   try {
     const o = JSON.parse(h)
     if (o && typeof o === 'object') return Object.entries(o).map(([k, v]) => `${k}: ${v}`).join(' · ')
-  } catch { }
+  } catch (err) {
+    logWarn('SheFormView:format-json-display', err)
+  }
   return h
 }
 

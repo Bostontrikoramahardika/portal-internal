@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 
 import React, { useState, useEffect, useMemo } from "react";
@@ -18,7 +19,9 @@ function getAuthHeaders(extra?: Record<string, string>): Record<string, string> 
   try {
     const token = typeof window !== "undefined" ? localStorage.getItem("btm_session_token_v1") : null;
     if (token) headers["Authorization"] = "Bearer " + token;
-  } catch {}
+  } catch (err) {
+    logWarn('plant-logistik:read-session-token', err)
+  }
   return headers;
 }
 
@@ -167,7 +170,9 @@ export default function PlantLogistikDashboardPage() {
           roles: roleList
         });
       }
-    } catch (e) {}
+    } catch (e) {
+      logWarn('plant-logistik:parse-cached-user', e)
+    }
   }, []);
 
   const fetchInitialData = async () => {

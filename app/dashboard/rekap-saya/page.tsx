@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
@@ -10,7 +11,9 @@ function hdr() {
   try {
     const t = localStorage.getItem('btm_session_token_v1')
     if (t) h['Authorization'] = 'Bearer ' + t
-  } catch {}
+  } catch (err) {
+    logWarn('rekap-saya:read-session-token', err)
+  }
   return h
 }
 
@@ -47,7 +50,9 @@ function Isi() {
       const d = await fetch('/api/rekap-absensi?mode=saya', { credentials: 'include', headers: hdr() }).then((r) => r.json())
       setDaftar(d?.rows || [])
       if (!pilih && d?.rows?.length) setPilih(d.rows[0].id)
-    } catch {}
+    } catch (err) {
+      logWarn('rekap-saya:load-rows', err)
+    }
     setMuat(false)
   }
 

@@ -1,3 +1,4 @@
+import { logError } from '@/app/lib/log';
 // app/api/import-excel/route.ts
 // Generic Excel importer untuk berbagai tabel (employees, bpjs, pkwt, dll)
 // v2.1 - Fix Excel serial date → convert ke YYYY-MM-DD
@@ -236,7 +237,9 @@ async function handleEmployeesImport(rawData: any[]) {
       const nm = String(r.nama_site || '').trim().toUpperCase()
       if (nm && r.kode_site) kodeSiteMap.set(nm, String(r.kode_site).trim())
     })
-  } catch {}
+  } catch (err) {
+    logError('api/import-excel:load-site-list', err)
+  }
   if (daftarSite.length === 0) {
     const { data: empSite } = await supabaseAdmin.from('employees').select('site')
     daftarSite = Array.from(new Set((empSite || []).map((r: any) => String(r.site || '').trim()).filter(Boolean)))
@@ -462,7 +465,9 @@ async function handleEmployeesImport(rawData: any[]) {
       const { data: tp } = await supabaseAdmin
         .from('role_template_permissions').select('perm_key').eq('role_key', 'karyawan')
       izinDasar = (tp || []).map((x: any) => String(x.perm_key)).filter(Boolean)
-    } catch {}
+    } catch (err) {
+      logError('api/import-excel:load-role-template-permissions', err)
+    }
 
     for (const [nrp, role] of calonRole.entries()) {
       try {

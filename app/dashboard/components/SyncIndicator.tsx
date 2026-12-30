@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 import { useEffect, useState } from 'react'
 import { countPending } from '@/app/lib/offlineDB'
@@ -21,7 +22,9 @@ export default function SyncIndicator() {
     try {
       const count = await countPending()
       setPendingCount(count)
-    } catch {}
+    } catch (err) {
+      logWarn('SyncIndicator:count-pending', err)
+    }
   }
   
   useEffect(() => {
