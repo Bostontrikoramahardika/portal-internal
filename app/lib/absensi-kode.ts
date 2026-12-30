@@ -73,8 +73,14 @@ export type TipeCell = 'roster' | 'actual' | 'empty' | 'future' | 'resigned'
  */
 /**
  * Jam masuk (WITA) menentukan SIANG atau MALAM.
- *  - masuk >= 15.00 atau dini hari (<= 04.00)  -> MALAM
- *  - masuk pagi/siang (05.00 - 14.59)          -> SIANG
+ * Aturan baku perusahaan: shift SIANG mulai 06:00, shift MALAM mulai 18:00.
+ * Karyawan yang absen lebih awal (mis. 05:30 untuk shift siang atau 17:30
+ * untuk shift malam) terhitung sebagai shift YANG AKAN DATANG, jadi
+ * window klasifikasinya:
+ *  - 05:00 - 16:59 -> SIANG
+ *  - 17:00 - 04:59 -> MALAM
+ * HARUS sama dengan detectShiftFromClockIn di app/lib/timezone.ts
+ * (dipakai route clock-in) agar tampilan tidak beda dengan data tersimpan.
  * Kolom shift di database TIDAK dipakai lagi karena sering tidak cocok
  * dengan jam masuk sebenarnya.
  */
@@ -85,7 +91,7 @@ export function isShiftMalam(clockIn: any, shiftCadangan: any = null): boolean {
     const jam = Number(d.toLocaleTimeString('en-GB', {
       timeZone: 'Asia/Makassar', hour: '2-digit', hour12: false,
     }).slice(0, 2))
-    if (!Number.isNaN(jam)) return jam >= 15 || jam <= 4
+    if (!Number.isNaN(jam)) return jam >= 17 || jam < 5
   }
   const s = String(shiftCadangan || '').toUpperCase()
   return s === 'MALAM' || s === 'NS' || s === 'M' || s === 'N'

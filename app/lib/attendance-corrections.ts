@@ -205,7 +205,7 @@ function normalizeShift(value: unknown) {
   return raw.toUpperCase()
 }
 
-function inferShiftFromInput(args: {
+export function inferShiftFromInput(args: {
   existingShift?: string | null
   requestedShift?: string | null
   requestedClockIn?: string | null
@@ -217,14 +217,25 @@ function inferShiftFromInput(args: {
   const requestedShift = normalizeShift(args.requestedShift)
   if (requestedShift) return requestedShift
 
-  const basis =
-    normalizeTime(args.requestedClockIn) || normalizeTime(args.requestedClockOut)
+  // Diturunkan dari jam masuk: aturan baku shift mulai 06:00 (SIANG) dan
+  // 18:00 (MALAM) waktu site; absen lebih awal (05:30 / 17:30) terhitung
+  // shift yang akan datang -> SIANG 05:00-16:59, MALAM 17:00-04:59.
+  // (Sebelumnya < 06:00 dianggap MALAM sehingga absen 05:30 salah shift.)
+  const clockInBasis = normalizeTime(args.requestedClockIn)
+  if (clockInBasis) {
+    const hour = Number(clockInBasis.slice(0, 2))
+    return hour >= 17 || hour < 5 ? 'MALAM' : 'SIANG'
+  }
 
-  if (!basis) return null
+  // Hanya jam pulang yang diketahui: pulang SIANG sore/malam (>= 12),
+  // pulang MALAM dini hari/pagi (< 12, pola yang sama dengan close-previous).
+  const clockOutBasis = normalizeTime(args.requestedClockOut)
+  if (clockOutBasis) {
+    const hour = Number(clockOutBasis.slice(0, 2))
+    return hour < 12 ? 'MALAM' : 'SIANG'
+  }
 
-  const hour = Number(basis.slice(0, 2))
-  if (hour >= 17 || hour < 6) return 'MALAM'
-  return 'SIANG'
+  return null
 }
 
 function isNightShift(shift?: string | null) {

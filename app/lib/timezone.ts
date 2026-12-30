@@ -153,9 +153,13 @@ export function getLastDayOfMonth(year: number, month: number): string {
 }
 
 /**
- * Detect shift dari clockInTime UTC berdasarkan timezone site
- * SIANG: 04:00 - 15:59 (waktu site)
- * MALAM: 16:00 - 03:59 (waktu site)
+ * Detect shift dari clockInTime UTC berdasarkan timezone site.
+ * Aturan baku: shift SIANG mulai 06:00, shift MALAM mulai 18:00 (waktu site).
+ * Absen lebih awal terhitung shift yang akan datang:
+ *  - SIANG: 05:00 - 16:59 (termasuk 05:30 untuk shift yang mulai 06:00)
+ *  - MALAM: 17:00 - 04:59 (termasuk 17:30 untuk shift yang mulai 18:00)
+ * Semua penentu shift lain (absensi-kode, koreksi, crew-on-duty) HARUS
+ * memakai window yang sama ini.
  */
 export function detectShiftFromClockIn(
   clockInUTC: Date | string,

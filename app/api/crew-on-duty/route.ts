@@ -6,7 +6,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/app/lib/auth'
 import { supabaseAdmin } from '@/app/lib/supabase'
-import { getSiteDate, getSiteHour, Timezone, DEFAULT_TIMEZONE } from '@/app/lib/timezone'
+import { getSiteDate, detectShiftFromClockIn, Timezone, DEFAULT_TIMEZONE } from '@/app/lib/timezone'
 
 export async function GET(req: NextRequest) {
   const auth = await requireAuth(req)
@@ -60,8 +60,8 @@ export async function GET(req: NextRequest) {
 
     // Auto-detect tanggal & shift
     const tanggal = tanggalParam || getSiteDate(null, siteTz)
-    const currentHour = getSiteHour(null, siteTz)
-    const shift = shiftParam || (currentHour >= 4 && currentHour < 16 ? 'SIANG' : 'MALAM')
+    // Definisi baku yang sama dengan clock-in (timezone.ts): SIANG 05:00-16:59, MALAM 17:00-04:59
+    const shift = shiftParam || detectShiftFromClockIn(new Date(), siteTz)
 
     // ─────────────────────────────────────────────────
     // ⭐ STEP 1: Ambil ATTENDANCE tanggal + shift + site tsb
