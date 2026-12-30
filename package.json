@@ -16,6 +16,7 @@
     "fix:units": "ts-node --project scripts/tsconfig.json scripts/fix-unit-codes.ts",
     "process:partbook": "ts-node --project scripts/tsconfig.json scripts/process-partbook.ts",
     "check:routes": "node scripts/check-page-links.mjs",
+    "test": "vitest run",
     "doctor": "node scripts/doctor.mjs"
   },
   "dependencies": {
@@ -57,7 +58,8 @@
     "sharp": "^0.35.3",
     "tailwindcss": "^4.3.2",
     "ts-node": "^10.9.2",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   },
   "optionalDependencies": {
     "@next/swc-wasm-nodejs": "^16.2.9",

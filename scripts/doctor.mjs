@@ -34,6 +34,9 @@ function runStep(label, args, extraEnv = {}) {
 const checks = [
   ['Pemeriksaan tautan halaman', ['run', 'check:routes']],
   ['Pemeriksaan TypeScript', ['run', 'typecheck']],
+  // FASE 2: test otomatis logika murni (absensi-kode, timezone, jabatan-role,
+  // permissions, drive-url, log). Jalan tanpa kredensial DB/network.
+  ['Test otomatis (vitest)', ['run', 'test']],
 ]
 
 for (const [label, args] of checks) {
@@ -57,4 +60,4 @@ if (!runStep('Build produksi', ['run', 'build'], buildOnlyEnv)) {
   process.exit(1)
 }
 
-console.log('\nSEHAT: pemeriksaan tautan, TypeScript, dan build produksi semuanya lulus.')
+console.log('\nSEHAT: pemeriksaan tautan, TypeScript, test otomatis, dan build produksi semuanya lulus.')

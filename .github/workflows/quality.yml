@@ -22,5 +22,5 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
-      - name: Application doctor (routes, types, production build)
+      - name: Application doctor (routes, types, tests, production build)
         run: npm run doctor

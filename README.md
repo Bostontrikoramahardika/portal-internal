@@ -29,7 +29,9 @@ npm ci
 npm run doctor
 ```
 
-`doctor` memeriksa tautan halaman internal, kesalahan TypeScript, lalu build produksi. Jika salah satu pemeriksaan gagal, jangan rilis dulu; perbaiki file dan jalankan kembali. Build pemeriksaan memakai nilai Supabase dummy dan tidak tersambung ke database produksi.
+`doctor` memeriksa tautan halaman internal, kesalahan TypeScript, test otomatis (`npm test`, vitest — logika murni absensi/timezone/jabatan/permission), lalu build produksi.
+
+Test otomatis bisa juga dijalankan sendiri dengan `npm test` (tanpa perlu kredensial database). Jika salah satu pemeriksaan gagal, jangan rilis dulu; perbaiki file dan jalankan kembali. Build pemeriksaan memakai nilai Supabase dummy dan tidak tersambung ke database produksi.
 
 Workflow GitHub juga menjalankan pemeriksaan ini pada pull request. Agar perubahan gagal tidak bisa masuk ke `main`, aktifkan branch protection dan wajibkan status check **Typecheck and production build**. Uji juga Preview deployment sebelum mengubah aplikasi produksi.
 
