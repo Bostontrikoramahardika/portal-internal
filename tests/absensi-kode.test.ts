@@ -78,13 +78,18 @@ describe('kodeDariShiftTs', () => {
   });
 });
 
-describe('isShiftMalam (WITA: >=15:00 atau <=04:00 = malam)', () => {
-  it('batas 15:00 WITA sudah malam, 14:59 masih siang', () => {
-    expect(isShiftMalam('2026-11-01T07:00:00.000Z')).toBe(true); // 15:00 WITA
-    expect(isShiftMalam('2026-11-01T06:59:00.000Z')).toBe(false); // 14:59 WITA
+describe('isShiftMalam (baku: SIANG 05:00-16:59, MALAM 17:00-04:59 WITA)', () => {
+  it('absen lebih awal terhitung shift yang akan datang (mulai 06:00 / 18:00)', () => {
+    expect(isShiftMalam('2026-10-31T21:30:00.000Z')).toBe(false); // 05:30 WITA -> SIANG
+    expect(isShiftMalam('2026-11-01T09:30:00.000Z')).toBe(true); // 17:30 WITA -> MALAM
   });
-  it('dini hari sampai 04:00 masih malam, 05:00 siang', () => {
-    expect(isShiftMalam('2026-10-31T20:00:00.000Z')).toBe(true); // 04:00 WITA
+  it('batas 17:00 WITA mulai malam, 16:59 masih siang', () => {
+    expect(isShiftMalam('2026-11-01T09:00:00.000Z')).toBe(true); // 17:00 WITA
+    expect(isShiftMalam('2026-11-01T08:59:00.000Z')).toBe(false); // 16:59 WITA
+    expect(isShiftMalam('2026-11-01T07:00:00.000Z')).toBe(false); // 15:00 WITA tetap SIANG
+  });
+  it('dini hari sampai 04:59 masih malam, 05:00 siang', () => {
+    expect(isShiftMalam('2026-10-31T20:59:00.000Z')).toBe(true); // 04:59 WITA
     expect(isShiftMalam('2026-10-31T21:00:00.000Z')).toBe(false); // 05:00 WITA
   });
   it('fallback ke shiftCadangan bila jam tidak valid', () => {
