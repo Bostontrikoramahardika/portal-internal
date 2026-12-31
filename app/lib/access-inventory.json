@@ -2130,10 +2130,10 @@
       "exceptionReason": null
     },
     {
-      "path": "/page.tsx",
+      "path": "/",
       "usesPageHeader": false,
       "classification": "pengecualian",
-      "exceptionReason": "halaman non-dashboard tanpa PageHeader (legacy dibekukan)"
+      "exceptionReason": "halaman root/publik"
     },
     {
       "path": "/part-orders",

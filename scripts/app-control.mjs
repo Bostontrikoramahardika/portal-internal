@@ -2,15 +2,16 @@
 //
 // Mode:
 //   node scripts/app-control.mjs check      (default, dipakai CI/doctor)
-//   node scripts/app-control.mjs inventory  (tulis ulang baseline, hanya bila disengaja)
+//   node scripts/app-control.mjs inventory   (tulis ulang baseline, hanya bila disengaja)
+//   node scripts/app-control.mjs quarantine  (lokal saja: pindah file skrip nyasar baru ke .quarantine/)
 //
 // Prinsip: baseline di app/lib/access-inventory.json membekukan keadaan yang
 // disetujui. Perubahan yang membuat keadaan lebih buruk (route/halaman baru
 // tak terdaftar, auth menurun, emoji/hex arbitrer/file nyasar di root
 // bertambah, tema berubah) membuat check GAGAL. Perbaikan yang menurunkan
 // angka selalu lolos. Memperbarui baseline = keputusan sadar lewat PR.
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs'
-import { dirname, join, relative, resolve } from 'node:path'
+import { mkdirSync, readFileSync, renameSync, writeFileSync, readdirSync, existsSync } from 'node:fs'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -59,6 +60,23 @@ function read(file) {
   return readFileSync(join(ROOT, file), 'utf8')
 }
 
+// Path hasil relative() memakai backslash di Windows; yang disimpan di
+// inventaris selalu format URL ber-slash agar identik di Windows & Linux/CI.
+function toPosix(p) {
+  return p.split(sep).join('/').split('\\').join('/')
+}
+
+function gitignoredRootNames() {
+  const giPath = join(ROOT, '.gitignore')
+  if (!existsSync(giPath)) return new Set()
+  return new Set(
+    readFileSync(giPath, 'utf8')
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith('#') && !l.startsWith('!') && !l.includes('/') && !l.includes('*'))
+  )
+}
+
 function walk(dir, exts) {
   const out = []
   const abs = join(ROOT, dir)
@@ -73,7 +91,7 @@ function walk(dir, exts) {
 
 function scanRoutes() {
   return walk('app/api', ['route.ts']).map((file) => {
-    const path = '/' + relative('app', file).replace(/\/route\.ts$/, '')
+    const path = '/' + toPosix(relative('app', file)).replace(/\/route\.ts$/, '')
     const src = read(file)
     const methods = [...new Set([...src.matchAll(METHOD_RE)].map((m) => m[1]))].sort()
     const authDetected = AUTH_RE.test(src)
@@ -85,8 +103,8 @@ function scanRoutes() {
 
 function scanPages() {
   return walk('app', ['page.tsx']).map((file) => {
-    let path = '/' + relative('app', file).replace(/\/page\.tsx$/, '')
-    if (path === '/.') path = '/'
+    const rel = toPosix(relative('app', file))
+    const path = rel === 'page.tsx' ? '/' : '/' + rel.replace(/\/page\.tsx$/, '')
     const usesPageHeader = read(file).includes('PageHeader')
     let classification
     let exceptionReason = null
@@ -119,10 +137,11 @@ function scanMetrics(pages) {
       hexSet.add('#' + m[1].toLowerCase())
     }
   }
+  const ignoredNames = gitignoredRootNames()
   const strayRootFiles = readdirSync(ROOT, { withFileTypes: true })
     .filter((e) => e.isFile())
     .map((e) => e.name)
-    .filter((n) => /\.(js|cjs|mjs|ps1|patch|txt|html)$/i.test(n) && !ROOT_CONFIG_ALLOWLIST.has(n))
+    .filter((n) => /\.(js|cjs|mjs|ps1|patch|txt|html)$/i.test(n) && !ROOT_CONFIG_ALLOWLIST.has(n) && !ignoredNames.has(n))
     .sort()
   return {
     emojiOccurrences,
@@ -233,13 +252,37 @@ function check() {
     `halaman tanpa PageHeader=${fresh.baseline.pagesWithoutPageHeader}; tema sesuai kunci.`)
 }
 
+function quarantine() {
+  if (!existsSync(INVENTORY_PATH)) {
+    console.error('GAGAL: app/lib/access-inventory.json tidak ada. Jalankan mode inventory dulu.')
+    process.exit(1)
+  }
+  const inv = JSON.parse(readFileSync(INVENTORY_PATH, 'utf8'))
+  const known = new Set(inv.baseline?.strayRootFiles || [])
+  const fresh = buildInventory()
+  const strays = fresh.baseline.strayRootFiles.filter((n) => !known.has(n))
+  if (!strays.length) {
+    console.log('Tidak ada file skrip/patch nyasar baru di root. Folder kerja sudah bersih dari sisi gerbang ini.')
+    return
+  }
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+  const dir = join(ROOT, '.quarantine', 'cli-' + stamp)
+  mkdirSync(dir, { recursive: true })
+  for (const name of strays) renameSync(join(ROOT, name), join(dir, name))
+  console.log('DIPINDAH KE KARANTINA (.quarantine/cli-' + stamp + '/):')
+  for (const n of strays) console.log(' - ' + n)
+  console.log('File tidak dihapus dan tidak masuk git (.quarantine/ di-gitignore). Tinjau, lalu pindah/hapus manual bila tidak perlu.')
+}
+
 if (MODE === 'inventory') {
   const inv = buildInventory()
   writeFileSync(INVENTORY_PATH, JSON.stringify(inv, null, 2) + '\n', 'utf8')
   console.log(`Inventaris ditulis: ${inv.routes.length} route, ${inv.pages.length} halaman -> app/lib/access-inventory.json`)
 } else if (MODE === 'check') {
   check()
+} else if (MODE === 'quarantine') {
+  quarantine()
 } else {
-  console.error(`Mode tidak dikenal: ${MODE}. Pakai: check | inventory`)
+  console.error(`Mode tidak dikenal: ${MODE}. Pakai: check | inventory | quarantine`)
   process.exit(1)
 }

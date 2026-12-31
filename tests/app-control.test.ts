@@ -37,6 +37,13 @@ describe('inventaris akses (Fase A)', () => {
     }
   })
 
+  it('halaman root tercatat sebagai "/" (format path lintas Windows/Linux)', () => {
+    const root = ACCESS_INVENTORY.pages.find((x) => x.path === '/')
+    expect(root).toBeTruthy()
+    expect(ACCESS_INVENTORY.pages.some((x) => x.path.includes('\\'))).toBe(false)
+    expect(ACCESS_INVENTORY.routes.some((x) => x.path.includes('\\'))).toBe(false)
+  })
+
   it('halaman Doctor & Histori memakai PageHeader', () => {
     for (const p of ['/dashboard/doctor', '/dashboard/histori']) {
       const page = ACCESS_INVENTORY.pages.find((x) => x.path === p)
