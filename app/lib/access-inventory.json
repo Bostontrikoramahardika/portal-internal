@@ -1,0 +1,2330 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "path": "/api/announcements/list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/announcements",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/announcements/upload",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/apd/distribusi",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/apd/master",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/apd/monitoring",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/apd/pengajuan/aksi",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/apd/pengajuan",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/apd/plan",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/apd/saya",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/apd/stok",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/apd/verify",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/approval-center",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/approve",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/atasan-list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/auto-clockout",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "cron-secret"
+    },
+    {
+      "path": "/api/attendance/check-reminder",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/clock-in",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/clock-out",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/close-previous",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/corrections/[id]",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/corrections/approver",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/corrections/override",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/corrections",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/kompensasi-cuti",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/matrix/edit-batch",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/matrix/edit",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/matrix/import",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/matrix",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/rekap/export",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/rekap",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/attendance/status",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/audit-logs",
+      "methods": [
+        "DELETE",
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/auth/google/callback",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": false,
+      "serviceRole": true,
+      "classification": "publik-callback"
+    },
+    {
+      "path": "/api/auth/google/connect",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/auth/google/disconnect",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/auth/google/status",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/auth/login",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "publik-login"
+    },
+    {
+      "path": "/api/auth/logout",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": false,
+      "serviceRole": false,
+      "classification": "publik-login"
+    },
+    {
+      "path": "/api/auth/me",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/auth/renew",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/bulk-approve",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/crew-on-duty",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/cron/reminder-h1",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "cron-secret"
+    },
+    {
+      "path": "/api/crud",
+      "methods": [
+        "DELETE",
+        "PATCH",
+        "POST",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/data-karyawan",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/data",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/debug-apd",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": false,
+      "serviceRole": false,
+      "classification": "legacy-review"
+    },
+    {
+      "path": "/api/doctor/repair",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/doctor/status",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/employees/approvers",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/employees/resign",
+      "methods": [
+        "DELETE",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/employees",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/employees/search",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/employees/sites",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/event-templates/[id]/generate",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/event-templates/[id]",
+      "methods": [
+        "DELETE",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/event-templates",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/events/[id]/confirm",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/events/[id]/export",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/events/[id]/invitations",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/events/[id]/mom/[momId]",
+      "methods": [
+        "DELETE",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/events/[id]/mom",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/events/[id]",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/events",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/export-absensi-matrix",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/export-absensi",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/filter-options",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/gdrive/delete",
+      "methods": [
+        "DELETE",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/gdrive/list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/gdrive/test",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": false,
+      "serviceRole": false,
+      "classification": "dev-test"
+    },
+    {
+      "path": "/api/gdrive/upload",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/health-check",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/hr/mpp",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/import-excel",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/kelola-akses/google",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/kelola-akses",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/kelola-akses/sites",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/kelola-akses/templates",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/kelola-hak-cuti",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/leave/approve",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/leave/atasan-list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/leave/cr-list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/leave/submit",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/leave/tracking",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/grn/list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/grn/submit",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/import-accurate",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/master-part",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/min-stock",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": false,
+      "serviceRole": true,
+      "classification": "legacy-review"
+    },
+    {
+      "path": "/api/logistik/po/list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/po/submit",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/pr/action",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/pr/list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/pr/submit",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/stock-opname",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/stock",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/vendors",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/logistik/warehouses",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/master-perusahaan",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/[id]/findings/[findingId]/followup",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/[id]/findings/[findingId]/rujukan",
+      "methods": [
+        "DELETE",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/[id]/findings/[findingId]/verify",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/[id]/findings",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/[id]",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/create",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/download/[fileId]",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/import/commit",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/import/preview",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/import/template",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/karyawan/[nrp]",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/matrix/export",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/matrix",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/monitoring",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/saya",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/mcu/upload-foto",
+      "methods": [
+        "DELETE",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/menus",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/monitoring-cuti",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/monitoring-expired",
+      "methods": [
+        "DELETE",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/monitoring-roster-cr",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/notifications",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PATCH"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/notifications/send-email",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": false,
+      "serviceRole": false,
+      "classification": "legacy-review"
+    },
+    {
+      "path": "/api/notifikasi",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/overtime/approve",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/overtime/atasan-list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/overtime/kelola",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/overtime/submit",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/part-orders/list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/part-orders/submit",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/part-orders/update-status",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/partbook/assemblies/[id]",
+      "methods": [
+        "DELETE",
+        "PATCH"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/partbook/process",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/partbook/units",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/partbook/upload-file",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/partbook/uploads/[id]",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PATCH"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/partbook/uploads",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/parts-book/delete",
+      "methods": [
+        "DELETE"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/parts-book/list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/parts-book/upload",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/parts-catalog/assemblies",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/parts-catalog/assembly",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/parts-catalog/image/[fileId]",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": false,
+      "serviceRole": false,
+      "classification": "legacy-review"
+    },
+    {
+      "path": "/api/parts-catalog/import-excel",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/parts-catalog/search",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/parts-catalog/share-all-public",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": false,
+      "serviceRole": false,
+      "classification": "legacy-review"
+    },
+    {
+      "path": "/api/parts-catalog/units",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/permission-manager",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/plant/format-inspeksi",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": false,
+      "serviceRole": false,
+      "classification": "legacy-review"
+    },
+    {
+      "path": "/api/plant/inspeksi",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/plant/inspeksi/tindak-lanjut",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/plant/kru",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": false,
+      "serviceRole": false,
+      "classification": "legacy-review"
+    },
+    {
+      "path": "/api/plant/logistik/barang-masuk",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/plant/logistik/cross-check",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/plant/logistik/pengeluaran",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/plant/logistik/pr/approve",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/plant/logistik/pr",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/plant/logistik/stok",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/produksi/cuaca",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/produksi/dashboard",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/produksi/import",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/profile/change-login/request-change",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/profile/change-login",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/profile/change-password",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/public/sites",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": false,
+      "serviceRole": false,
+      "classification": "publik"
+    },
+    {
+      "path": "/api/punishment",
+      "methods": [
+        "GET",
+        "PATCH",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/push/subscribe",
+      "methods": [
+        "DELETE",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/push/test",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/qr-locations/[id]",
+      "methods": [
+        "DELETE"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/qr-locations",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/rekap-absensi/nominal",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/rekap-absensi/respon",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/rekap-absensi",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/rekrutmen/convert-hire",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/rekrutmen/hr",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/rekrutmen",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": false,
+      "serviceRole": true,
+      "classification": "legacy-review"
+    },
+    {
+      "path": "/api/reset-password",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/role-manager",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/role-templates",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/roster/categories",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/roster/download-template",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/roster/history",
+      "methods": [
+        "DELETE",
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/roster/import-confirm",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/roster/import-preview",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/roster/list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/roster/upload",
+      "methods": [
+        "DELETE",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/scan/[qr_token]",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/schema",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/she",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/she/upload",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/sites-manager",
+      "methods": [
+        "DELETE",
+        "GET",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/system-config",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/template-excel",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/unit-assignments",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/units",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT"
+      ],
+      "authDetected": false,
+      "serviceRole": false,
+      "classification": "legacy-review"
+    },
+    {
+      "path": "/api/user/skip-verification",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/user/verification-status",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/user/verify-contact",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": false,
+      "classification": "login"
+    }
+  ],
+  "pages": [
+    {
+      "path": "/dashboard/analisis-cuti",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/apd-pengajuan",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/apd-saya",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/approval-koreksi",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/crew-on-duty",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/dashboard-cuti",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/doctor",
+      "usesPageHeader": true,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/histori",
+      "usesPageHeader": true,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/hr-dashboard",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/hr-override-absensi",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/import-mcu",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/import-roster",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/kelola-akses",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/kelola-apd",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/kelola-event/[id]",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/kelola-event",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/kelola-unit",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/kirim-rekap",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/koreksi-absensi",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/logistik",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/manajemen-absensi",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/mcu-saya",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/monitoring-apd",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/monitoring-mcu/[id]",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/monitoring-mcu/karyawan/[nrp]",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/monitoring-mcu/new",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/monitoring-mcu",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/plant/inspeksi",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/plant/logistik",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/plant",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/plant/review-inspeksi",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/preview-ui",
+      "usesPageHeader": false,
+      "classification": "dashboard-pengecualian",
+      "exceptionReason": "halaman preview desain di dashboard"
+    },
+    {
+      "path": "/dashboard/produksi",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/rekap-absensi",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/rekap-saya",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/rekrutmen",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/scan-qr",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/setting-unit",
+      "usesPageHeader": false,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/test-google",
+      "usesPageHeader": false,
+      "classification": "dashboard-pengecualian",
+      "exceptionReason": "halaman uji dev di dashboard"
+    },
+    {
+      "path": "/debug-apd",
+      "usesPageHeader": false,
+      "classification": "pengecualian",
+      "exceptionReason": "halaman debug dev"
+    },
+    {
+      "path": "/offline",
+      "usesPageHeader": true,
+      "classification": "ber-pageheader",
+      "exceptionReason": null
+    },
+    {
+      "path": "/page.tsx",
+      "usesPageHeader": false,
+      "classification": "pengecualian",
+      "exceptionReason": "halaman non-dashboard tanpa PageHeader (legacy dibekukan)"
+    },
+    {
+      "path": "/part-orders",
+      "usesPageHeader": true,
+      "classification": "ber-pageheader",
+      "exceptionReason": null
+    },
+    {
+      "path": "/partbook/admin",
+      "usesPageHeader": true,
+      "classification": "ber-pageheader",
+      "exceptionReason": null
+    },
+    {
+      "path": "/parts-book",
+      "usesPageHeader": true,
+      "classification": "ber-pageheader",
+      "exceptionReason": null
+    },
+    {
+      "path": "/parts-catalog",
+      "usesPageHeader": true,
+      "classification": "ber-pageheader",
+      "exceptionReason": null
+    },
+    {
+      "path": "/preview",
+      "usesPageHeader": true,
+      "classification": "ber-pageheader",
+      "exceptionReason": null
+    },
+    {
+      "path": "/rekrutmen",
+      "usesPageHeader": true,
+      "classification": "ber-pageheader",
+      "exceptionReason": null
+    },
+    {
+      "path": "/scan/[qr_token]",
+      "usesPageHeader": true,
+      "classification": "pengecualian",
+      "exceptionReason": "alur scan QR ber-token"
+    },
+    {
+      "path": "/test-gdrive",
+      "usesPageHeader": true,
+      "classification": "pengecualian",
+      "exceptionReason": "halaman uji dev"
+    }
+  ],
+  "baseline": {
+    "emojiOccurrences": 1612,
+    "emojiFiles": 84,
+    "arbitraryHexClasses": 2033,
+    "arbitraryHexUnique": 70,
+    "pagesWithoutPageHeader": 40,
+    "strayRootFiles": [
+      "apply-restore-parts-catalog.js",
+      "apply-uniform-headers.js",
+      "attach-mobile-nav-safe.js",
+      "attach-mobile-nav.js",
+      "audit-and-fix-layout.js",
+      "audit-report.txt",
+      "audit-struktur.js",
+      "audit-super-page.txt",
+      "audit-superadmin.txt",
+      "audit-visual-full.js",
+      "auto-inject-all-headers.js",
+      "build-inspeksi-backlog.js",
+      "build-inspeksi.js",
+      "cek-struktur.js",
+      "check-back-status.js",
+      "check-corrections.js",
+      "check-db-menus.js",
+      "check-inspection-cols.js",
+      "check-inspection-db.js",
+      "check-inspection-routes.js",
+      "check-kru-db.js",
+      "check-layout-status.js",
+      "check-mobile-layout.js",
+      "check-parts-catalog.js",
+      "check-plant-code.js",
+      "check-site-units.js",
+      "check-units-api-code.js",
+      "check-units-pr.js",
+      "clean-dashboard-layout.js",
+      "clean-fonts-and-layout.js",
+      "clean-plant-menu.js",
+      "cleanup-temp.js",
+      "create-inspeksi-form.js",
+      "create-page-header.js",
+      "debug-employee-table.txt",
+      "debug-et.txt",
+      "debug-hr.txt",
+      "debug-units.js",
+      "deep-scan-report.txt",
+      "deep-scan-structure.js",
+      "deep-scan.js",
+      "detect-blue.js",
+      "diagnose-unit-save.js",
+      "download-fonts.js",
+      "download-fonts.ps1",
+      "empty-module.js",
+      "final-polish.js",
+      "find-all-nav.js",
+      "find-duplicate-navs.js",
+      "find-imports.js",
+      "find-main-menu.js",
+      "find-navigation-menu.js",
+      "find-navigation.js",
+      "find-partbook-v2.js",
+      "find-partbook.js",
+      "find-plant-routes.js",
+      "fix-all-headers.js",
+      "fix-all-menus.js",
+      "fix-back-buttons.js",
+      "fix-global-footer.js",
+      "fix-hero-clean.js",
+      "fix-hero-structure.js",
+      "fix-kru-real-db.js",
+      "fix-kru-real-final.js",
+      "fix-last-page.js",
+      "fix-layout-directive.js",
+      "fix-layout-imports.js",
+      "fix-mcu-id.js",
+      "fix-nav-jsx.js",
+      "fix-offline-font-and-nav.js",
+      "fix-partbook-menu.js",
+      "fix-ui-v18.patch",
+      "fix-unit-api.js",
+      "fix-unit-save.js",
+      "gelombang1.patch",
+      "hasil.txt",
+      "inspect-layouts.js",
+      "inspect-navigation.js",
+      "inspect-parts-catalog.js",
+      "inspect-plant-exact.js",
+      "inspect-plant-section.js",
+      "inspect-plant.js",
+      "kelola_akses_debug.txt",
+      "layout-dump.txt",
+      "layout_debug.txt",
+      "locate-dummy.js",
+      "menu-per-role.txt",
+      "merge-plant.js",
+      "pecah2.txt",
+      "perf-tahap1-uji.patch",
+      "preview-3-styles.html",
+      "preview-btm.html",
+      "preview-final-locked.html",
+      "preview-navy-final.html",
+      "preview-pama-style.html",
+      "remove-logistics-card.js",
+      "remove-logistics-crew.js",
+      "remove-plant-orders.js",
+      "repair-bottom-nav.js",
+      "replace-old-nav.js",
+      "restore-check.js",
+      "restore-logic.js",
+      "restore-parts-catalog.js",
+      "rewrite-plant-page.js",
+      "safe-fix-vercel.js",
+      "scan-all-pages.js",
+      "scan-api-menus.js",
+      "scan-app.js",
+      "scan-kru-db.js",
+      "scan-layout-menus.js",
+      "scan-layout-plant.js",
+      "scan-menu-fetch.js",
+      "scan-plant-details.js",
+      "scan-plant-layout.js",
+      "scan-structure.js",
+      "seed-plant-menus.js",
+      "setup-design-system.js",
+      "setup-docs-template.js",
+      "setup-inspeksi-nav.js",
+      "standardize-all-pages.js",
+      "std-ui-kit-AMAN.patch",
+      "std-ui-kit.patch",
+      "test-db-columns.js",
+      "tutorial-btm-portal.html",
+      "update-inspeksi-api.js",
+      "update-inspeksi-dbapi.js",
+      "update-layout.js",
+      "verify-layout-seragam.js"
+    ]
+  },
+  "themeTokens": {
+    "pamaBlue": "#003d79",
+    "pamaYellow": "#fdb913",
+    "btmNavy": "#003d79",
+    "btmBg": "#f4f7fa"
+  }
+}

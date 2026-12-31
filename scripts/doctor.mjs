@@ -33,6 +33,10 @@ function runStep(label, args, extraEnv = {}) {
 
 const checks = [
   ['Pemeriksaan tautan halaman', ['run', 'check:routes']],
+  // Fase A: gerbang anti-penyimpangan — route/halaman baru wajib terdaftar
+  // di inventaris akses; auth tidak boleh menurun; emoji/hex arbitrer/file
+  // nyasar di root tidak boleh bertambah; token tema terkunci.
+  ['Kontrol aplikasi & anti-penyimpangan', ['run', 'check:control']],
   ['Pemeriksaan TypeScript', ['run', 'typecheck']],
   // FASE 2: test otomatis logika murni (absensi-kode, timezone, jabatan-role,
   // permissions, drive-url, log). Jalan tanpa kredensial DB/network.

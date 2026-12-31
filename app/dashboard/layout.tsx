@@ -229,17 +229,28 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const boleh =
       userData?.is_super_admin === true ||
       rolesSaya.some((r) => ROLE_BOLEH.includes(String(r).toLowerCase()))
-    if (!boleh) return menus
 
-    const TAMBAHAN = [
-      { menu_key: 'inspeksi',   menu_label: 'Inspeksi',   menu_icon: '🦺', menu_group: 'SHE', sort_order: 300, href: '/dashboard?menu=inspeksi' },
-      { menu_key: 'observasi',  menu_label: 'Observasi',  menu_icon: '👁️', menu_group: 'SHE', sort_order: 301, href: '/dashboard?menu=observasi' },
-      { menu_key: 'punishment', menu_label: 'Punishment', menu_icon: '⚠️', menu_group: 'HR',  sort_order: 302, href: '/dashboard?menu=punishment' },
-    ]
-    const ada = new Set((menus || []).map((m: any) => m?.menu_key))
-    const kurang = TAMBAHAN.filter((m) => !ada.has(m.menu_key))
-    if (!kurang.length) return menus
-    return [...(menus || []), ...kurang]
+    const hasil: any[] = [...(menus || [])]
+    const ada = new Set(hasil.map((m: any) => m?.menu_key))
+
+    if (boleh) {
+      const TAMBAHAN = [
+        { menu_key: 'inspeksi',   menu_label: 'Inspeksi',   menu_icon: '🦺', menu_group: 'SHE', sort_order: 300, href: '/dashboard?menu=inspeksi' },
+        { menu_key: 'observasi',  menu_label: 'Observasi',  menu_icon: '👁️', menu_group: 'SHE', sort_order: 301, href: '/dashboard?menu=observasi' },
+        { menu_key: 'punishment', menu_label: 'Punishment', menu_icon: '⚠️', menu_group: 'HR',  sort_order: 302, href: '/dashboard?menu=punishment' },
+      ]
+      for (const m of TAMBAHAN) if (!ada.has(m.menu_key)) { hasil.push(m); ada.add(m.menu_key) }
+    }
+
+    // Doctor & Histori: khusus Super Admin (gate API juga requireSuperAdmin).
+    if (userData?.is_super_admin === true) {
+      const TAMBAHAN_SISTEM = [
+        { menu_key: 'doctor',             menu_label: 'Doctor Aplikasi',   menu_icon: '', menu_group: 'Sistem', sort_order: 900, href: '/dashboard/doctor' },
+        { menu_key: 'histori_perubahan',  menu_label: 'Histori Perubahan', menu_icon: '', menu_group: 'Sistem', sort_order: 901, href: '/dashboard/histori' },
+      ]
+      for (const m of TAMBAHAN_SISTEM) if (!ada.has(m.menu_key)) { hasil.push(m); ada.add(m.menu_key) }
+    }
+    return hasil
   })()
 
   const grupSidebar = (() => {

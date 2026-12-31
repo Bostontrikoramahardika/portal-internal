@@ -16,6 +16,8 @@
     "fix:units": "ts-node --project scripts/tsconfig.json scripts/fix-unit-codes.ts",
     "process:partbook": "ts-node --project scripts/tsconfig.json scripts/process-partbook.ts",
     "check:routes": "node scripts/check-page-links.mjs",
+    "check:control": "node scripts/app-control.mjs check",
+    "inventory:access": "node scripts/app-control.mjs inventory",
     "test": "vitest run",
     "doctor": "node scripts/doctor.mjs"
   },
