@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   ACCESS_INVENTORY,
@@ -63,9 +65,11 @@ describe('inventaris akses (Fase A)', () => {
 
 describe('doctor-status', () => {
   it('envPresence hanya mengembalikan boolean, tidak ada nilai', () => {
-    const out = envPresence({ NEXT_PUBLIC_SUPABASE_URL: 'https://rahasia', SUPABASE_URL: ' ' })
+    const out = envPresence({ NEXT_PUBLIC_SUPABASE_URL: 'https://rahasia', GDRIVE_FOLDER_ID: ' ' })
     expect(out.NEXT_PUBLIC_SUPABASE_URL).toBe(true)
-    expect(out.SUPABASE_URL).toBe(false)
+    expect(out.GDRIVE_FOLDER_ID).toBe(false)
+    // SUPABASE_URL tidak dipakai kode (hanya NEXT_PUBLIC_SUPABASE_URL) — tidak boleh tampil sebagai env wajib yang "kosong"
+    expect(REQUIRED_ENV_VARS).not.toContain('SUPABASE_URL')
     expect(Object.values(out).every((v) => typeof v === 'boolean')).toBe(true)
     expect(JSON.stringify(out)).not.toContain('rahasia')
   })
@@ -80,6 +84,13 @@ describe('doctor-status', () => {
     expect(s.totalRoutes).toBe(ACCESS_INVENTORY.routes.length)
     expect(s.legacyReviewCount).toBe(s.legacyReviewRoutes.length)
     expect(REQUIRED_ENV_VARS).toContain('SUPABASE_SERVICE_ROLE_KEY')
+  })
+
+  it('navigasi mobile menerima menusLengkap (Doctor/Histori tampil di HP utk Super Admin)', () => {
+    const src = readFileSync(join(process.cwd(), 'app/dashboard/layout.tsx'), 'utf8')
+    expect(src).toMatch(/<MobileBottomNav\s+menus=\{menusLengkap\}/)
+    expect(src).toContain("menu_key: 'doctor'")
+    expect(src).toContain("menu_key: 'histori_perubahan'")
   })
 })
 

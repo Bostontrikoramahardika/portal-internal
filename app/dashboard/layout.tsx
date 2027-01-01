@@ -552,7 +552,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </main>
       </div>
 
-      <MobileBottomNav menus={menus} userRole={currentUser?.role || 'KARYAWAN'} />
+      <MobileBottomNav menus={menusLengkap} userRole={currentUser?.role || 'KARYAWAN'} />
 
       <SyncIndicator />
       <ClockOutReminder />
