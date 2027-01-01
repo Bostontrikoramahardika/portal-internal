@@ -409,6 +409,15 @@
       "classification": "login"
     },
     {
+      "path": "/api/cron/gps-cleanup",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "cron-secret"
+    },
+    {
       "path": "/api/cron/reminder-h1",
       "methods": [
         "GET"
@@ -684,6 +693,33 @@
       ],
       "authDetected": true,
       "serviceRole": false,
+      "classification": "login"
+    },
+    {
+      "path": "/api/gps/track-detail",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/gps/track-list",
+      "methods": [
+        "GET"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
+      "classification": "login"
+    },
+    {
+      "path": "/api/gps/track",
+      "methods": [
+        "POST"
+      ],
+      "authDetected": true,
+      "serviceRole": true,
       "classification": "login"
     },
     {
@@ -1915,6 +1951,12 @@
     },
     {
       "path": "/dashboard/doctor",
+      "usesPageHeader": true,
+      "classification": "dashboard",
+      "exceptionReason": null
+    },
+    {
+      "path": "/dashboard/gps-track",
       "usesPageHeader": true,
       "classification": "dashboard",
       "exceptionReason": null

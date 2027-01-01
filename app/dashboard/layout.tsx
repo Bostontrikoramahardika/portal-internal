@@ -80,6 +80,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     loadFreshUser()
   }, [])
 
+  // GPS Track: mulai perekaman selama jam shift sesuai roster (web; hanya
+  // saat aplikasi terbuka). Modul gps-track menangani jendela shift,
+  // antrean offline di IndexedDB, dan sync berkala ke server.
+  useEffect(() => {
+    if (!userData) return
+    let stop: (() => void) | undefined
+    let cancelled = false
+    import('@/app/lib/gps-track')
+      .then((m) => {
+        if (!cancelled) stop = m.startGpsTracking()
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+      stop?.()
+    }
+  }, [!!userData])
+
   // ═══════════════════════════════════════════════
   // ✨ NOTIFICATION STATES
   // ═══════════════════════════════════════════════
@@ -240,6 +258,26 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         { menu_key: 'punishment', menu_label: 'Punishment', menu_icon: '⚠️', menu_group: 'HR',  sort_order: 302, href: '/dashboard?menu=punishment' },
       ]
       for (const m of TAMBAHAN) if (!ada.has(m.menu_key)) { hasil.push(m); ada.add(m.menu_key) }
+    }
+
+    // GPS Track: khusus HR & Super Admin (gate API di /api/gps/track-list
+    // dan /api/gps/track-detail juga memeriksa role yang sama).
+    const ROLE_GPS_TRACK = [
+      'hr_ho', 'hr_site', 'hrga', 'hrga_site', 'hrga_pusat', 'hrga_oprek',
+    ]
+    const bolehGpsTrack =
+      userData?.is_super_admin === true ||
+      rolesSaya.some((r) => ROLE_GPS_TRACK.includes(String(r).toLowerCase()))
+    if (bolehGpsTrack && !ada.has('gps_track')) {
+      hasil.push({
+        menu_key: 'gps_track',
+        menu_label: 'GPS Track',
+        menu_icon: '',
+        menu_group: 'HR',
+        sort_order: 303,
+        href: '/dashboard/gps-track',
+      })
+      ada.add('gps_track')
     }
 
     // Doctor & Histori: khusus Super Admin (gate API juga requireSuperAdmin).

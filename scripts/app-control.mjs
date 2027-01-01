@@ -36,6 +36,7 @@ const ROUTE_CLASS_OVERRIDES = new Map([
   ['/api/auth/logout', 'publik-login'],
   ['/api/auth/google/callback', 'publik-callback'],
   ['/api/cron/reminder-h1', 'cron-secret'],
+  ['/api/cron/gps-cleanup', 'cron-secret'],
   ['/api/attendance/auto-clockout', 'cron-secret'],
   ['/api/public/sites', 'publik'],
   ['/api/gdrive/test', 'dev-test'],

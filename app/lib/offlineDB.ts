@@ -5,9 +5,10 @@
 // ============================================
 
 const DB_NAME = 'btm_portal_offline'
-const DB_VERSION = 2  // ⚡ Naikkan version untuk trigger upgrade
+const DB_VERSION = 3  // v3: + antrean GPS Track (titik GPS selama shift)
 const STORE_PENDING = 'pending_attendance'
 const STORE_SYNC_LOG = 'sync_log'
+const STORE_GPS_TRACK_QUEUE = 'gps_track_queue'
 
 // ============ BUKA DATABASE ============
 export function openOfflineDB(): Promise<IDBDatabase> {
@@ -42,6 +43,14 @@ export function openOfflineDB(): Promise<IDBDatabase> {
           keyPath: 'id',
           autoIncrement: true
         })
+      }
+
+      if (!db.objectStoreNames.contains(STORE_GPS_TRACK_QUEUE)) {
+        const trackStore = db.createObjectStore(STORE_GPS_TRACK_QUEUE, {
+          keyPath: 'id',
+          autoIncrement: true
+        })
+        trackStore.createIndex('created_at', 'created_at', { unique: false })
       }
 
       console.log('✅ IndexedDB: Database ready v' + DB_VERSION)
@@ -532,4 +541,81 @@ export async function syncToServer(): Promise<{
 
   console.log(`📊 Sync complete: ${success} success, ${skipped} skipped, ${rejected} rejected, ${failed} failed`)
   return { success, skipped, rejected, failed, total: pending.length, results }
+}
+
+// ============ GPS TRACK QUEUE (antrean titik GPS selama shift) ============
+
+export interface QueuedGpsTrackPoint {
+  id?: number
+  latitude: number
+  longitude: number
+  accuracy?: number
+  recorded_at: string
+  created_at: number
+}
+
+export async function saveGpsTrackPoint(point: {
+  latitude: number
+  longitude: number
+  accuracy?: number
+  recorded_at: string
+}): Promise<number> {
+  const db = await openOfflineDB()
+  const record: QueuedGpsTrackPoint = {
+    latitude: point.latitude,
+    longitude: point.longitude,
+    ...(typeof point.accuracy === 'number' && point.accuracy > 0
+      ? { accuracy: point.accuracy }
+      : {}),
+    recorded_at: point.recorded_at,
+    created_at: Date.now(),
+  }
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_GPS_TRACK_QUEUE, 'readwrite')
+    const store = tx.objectStore(STORE_GPS_TRACK_QUEUE)
+    const request = store.add(record)
+    request.onsuccess = () => resolve(request.result as number)
+    request.onerror = () => reject(request.error)
+  })
+}
+
+export async function getQueuedGpsTrackPoints(
+  limit = 200,
+): Promise<QueuedGpsTrackPoint[]> {
+  const db = await openOfflineDB()
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_GPS_TRACK_QUEUE, 'readonly')
+    const store = tx.objectStore(STORE_GPS_TRACK_QUEUE)
+    const request = store.getAll()
+    request.onsuccess = () => {
+      const all = (request.result as QueuedGpsTrackPoint[]).sort(
+        (a, b) => (a.created_at || 0) - (b.created_at || 0),
+      )
+      resolve(all.slice(0, limit))
+    }
+    request.onerror = () => reject(request.error)
+  })
+}
+
+export async function deleteGpsTrackPoints(ids: number[]): Promise<void> {
+  if (!ids.length) return
+  const db = await openOfflineDB()
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_GPS_TRACK_QUEUE, 'readwrite')
+    const store = tx.objectStore(STORE_GPS_TRACK_QUEUE)
+    for (const id of ids) store.delete(id)
+    tx.oncomplete = () => resolve()
+    tx.onerror = () => reject(tx.error)
+  })
+}
+
+export async function countQueuedGpsTrackPoints(): Promise<number> {
+  const db = await openOfflineDB()
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_GPS_TRACK_QUEUE, 'readonly')
+    const store = tx.objectStore(STORE_GPS_TRACK_QUEUE)
+    const request = store.count()
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  })
 }
