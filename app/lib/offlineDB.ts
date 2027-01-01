@@ -67,6 +67,7 @@ export interface OfflineAttendance {
   timestamp: string
   latitude: number
   longitude: number
+  accuracy?: number
   synced: boolean
   status?: AttendanceStatus     // ✨ BARU
   created_at: string
@@ -79,7 +80,8 @@ export interface OfflineAttendance {
 export async function saveOfflineAttendance(
   type: 'clock_in' | 'clock_out',
   latitude: number,
-  longitude: number
+  longitude: number,
+  accuracy?: number
 ): Promise<OfflineAttendance> {
   const db = await openOfflineDB()
 
@@ -88,6 +90,7 @@ export async function saveOfflineAttendance(
     timestamp: new Date().toISOString(),
     latitude,
     longitude,
+    ...(typeof accuracy === 'number' && accuracy > 0 ? { accuracy } : {}),
     synced: false,
     status: 'pending',
     created_at: new Date().toISOString(),
@@ -416,6 +419,7 @@ export async function syncToServer(): Promise<{
         body: JSON.stringify({
           latitude: record.latitude,
           longitude: record.longitude,
+          accuracy: record.accuracy,
           offline_time: record.timestamp,
           is_offline_sync: true
         })

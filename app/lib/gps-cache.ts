@@ -114,7 +114,7 @@ function getAccurateGps(): Promise<GpsCoords> {
       {
         enableHighAccuracy: true,  // 🎯 ACCURATE — GPS satellite
         timeout: 25000,            // 25 detik untuk lock satellite
-        maximumAge: 30000,
+        maximumAge: 0,             // selalu fix baru, jangan pakai cache OS
       }
     )
   })
@@ -124,16 +124,50 @@ function getAccurateGps(): Promise<GpsCoords> {
 export async function getSmartGps(opts?: {
   onProgress?: (msg: string) => void
   allowFallback?: boolean // izinkan pakai last-known kalau semua gagal
+  forSubmit?: boolean // untuk submit absen: GPS harus segar & akurat, bukan cache lama
 }): Promise<GpsCoords> {
-  const { onProgress, allowFallback = true } = opts || {}
+  const { onProgress, allowFallback = true, forSubmit = false } = opts || {}
 
   // Layer 1: Cache session (< 5 menit) — INSTANT
   const cached = getCachedGps()
   if (cached) {
-    onProgress?.('📍 GPS dari cache (instant)')
-    // Background upgrade — refresh cache untuk next call (fire-and-forget)
-    getAccurateGps().catch(() => {})
-    return cached
+    // Untuk submit absen, cache hanya dipercaya kalau masih sangat segar
+    // (< 60 detik) dan akurat (<= 150m). Selain itu lanjut ke GPS akurat
+    // supaya posisi lama tidak ikut terkirim saat karyawan sudah pindah.
+    const freshForSubmit = Date.now() - cached.timestamp <= 60_000 && cached.accuracy <= 150
+    if (!forSubmit || freshForSubmit) {
+      onProgress?.('📍 GPS dari cache (instant)')
+      // Background upgrade — refresh cache untuk next call (fire-and-forget)
+      getAccurateGps().catch(() => {})
+      return cached
+    }
+    onProgress?.('📍 GPS cache kurang segar/akurasi untuk absen, mencari GPS akurat...')
+  }
+
+  if (forSubmit) {
+    // Jalur submit: akurat dulu, baru cepat, terakhir fallback yang masih baru.
+    // Mode offline tetap bisa: pemanggil menyimpan hasil ini ke antrian lokal
+    // bila pengiriman ke server gagal.
+    try {
+      onProgress?.('🎯 Mencari GPS akurat...')
+      return await getAccurateGps()
+    } catch (accErr) {
+      console.warn('[GPS submit] Accurate failed, trying fast...', accErr)
+    }
+    try {
+      onProgress?.('GPS akurat gagal, memakai GPS cepat...')
+      return await getFastGps()
+    } catch (fastErr) {
+      console.warn('[GPS submit] Fast failed', fastErr)
+      if (allowFallback) {
+        const persisted = getPersistedGps()
+        if (persisted && Date.now() - persisted.timestamp <= 30 * 60 * 1000) {
+          onProgress?.('⚠️ Pakai lokasi terakhir yang tersimpan')
+          return { ...persisted, source: 'fallback' }
+        }
+      }
+      throw new Error('GPS tidak bisa didapat. Pastikan lokasi HP aktif & sinyal ada.')
+    }
   }
 
   // Layer 2: Fast GPS (WiFi/Cell) — 2-8 detik

@@ -858,7 +858,7 @@ function AbsensiClockView({ title }: any) {
       if (!navigator.onLine) {
         const lastGps = gps || { lat: 0, lng: 0 }
         try {
-          const record = await saveOfflineAttendance('clock_in', lastGps.lat, lastGps.lng)
+          const record = await saveOfflineAttendance('clock_in', lastGps.lat, lastGps.lng, (lastGps as any)?.accuracy)
           const gpsInfo = (lastGps.lat === 0 && lastGps.lng === 0)
             ? ' GPS tidak tersedia (offline)'
             : `📍 GPS: ${lastGps.lat.toFixed(4)}, ${lastGps.lng.toFixed(4)}`
@@ -874,17 +874,21 @@ function AbsensiClockView({ title }: any) {
         return
       }
 
-      // Online path - GPS
-      let gpsCoords = gps
-      if (!gpsCoords) {
-        try {
-          const { getSmartGps } = await import('@/app/lib/gps-cache')
-          const coords = await getSmartGps({
-            onProgress: (msg) => console.log('[GPS handleClock]', msg)
-          })
-          gpsCoords = { lat: coords.lat, lng: coords.lng, accuracy: coords.accuracy }
-          setGps(gpsCoords)
-        } catch (gpsErr: any) {
+      // Online path - GPS: selalu ambil yang segar untuk submit,
+      // jangan pakai state gps lama dari awal halaman dibuka.
+      let gpsCoords: any = null
+      try {
+        const { getSmartGps } = await import('@/app/lib/gps-cache')
+        const coords = await getSmartGps({
+          onProgress: (msg) => console.log('[GPS handleClock]', msg),
+          forSubmit: true
+        })
+        gpsCoords = { lat: coords.lat, lng: coords.lng, accuracy: coords.accuracy }
+        setGps(gpsCoords)
+      } catch (gpsErr: any) {
+        if (gps && (gps.lat !== 0 || gps.lng !== 0)) {
+          gpsCoords = gps
+        } else {
           alert('❌ GPS tidak bisa didapat. Silakan cek pengaturan lokasi HP.')
           setOptimisticAction(null)
           return
@@ -899,7 +903,7 @@ function AbsensiClockView({ title }: any) {
         const res = await fetch(`/api/attendance/clock-in`, {
           method: 'POST', 
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ latitude: gpsCoords!.lat, longitude: gpsCoords!.lng }),
+          body: JSON.stringify({ latitude: gpsCoords!.lat, longitude: gpsCoords!.lng, accuracy: gpsCoords!.accuracy }),
           signal: controller.signal
         })
         clearTimeout(timeoutId)
@@ -917,7 +921,7 @@ function AbsensiClockView({ title }: any) {
       } catch (err: any) {
         // Fallback offline
         try {
-          const record = await saveOfflineAttendance('clock_in', gpsCoords!.lat, gpsCoords!.lng)
+          const record = await saveOfflineAttendance('clock_in', gpsCoords!.lat, gpsCoords!.lng, gpsCoords!.accuracy)
           if (navigator.vibrate) navigator.vibrate([50, 50, 100])
           alert(` Server tidak merespons, data DISIMPAN OFFLINE\n\n⏰ Waktu: ${new Date(record.timestamp).toLocaleString('id-ID')}\n📍 GPS: ${gpsCoords!.lat.toFixed(4)}, ${gpsCoords!.lng.toFixed(4)}\n\n📶 Akan otomatis terkirim saat server pulih.`)
           window.dispatchEvent(new CustomEvent('btm:offline-attendance-saved'))
@@ -967,7 +971,7 @@ function AbsensiClockView({ title }: any) {
         try {
           const record = await saveOfflineAttendance(
             type === 'in' ? 'clock_in' : 'clock_out',
-            lastGps.lat, lastGps.lng
+            lastGps.lat, lastGps.lng, (lastGps as any)?.accuracy
           )
           const gpsInfo = (lastGps.lat === 0 && lastGps.lng === 0)
             ? ' GPS tidak tersedia (offline)'
@@ -984,36 +988,36 @@ function AbsensiClockView({ title }: any) {
         return
       }
 
-      // Online path - GPS
-      let gpsCoords = gps
-      if (!gpsCoords) {
-        try {
-          const { getSmartGps } = await import('@/app/lib/gps-cache')
-          const coords = await getSmartGps({
-            onProgress: (msg) => console.log('[GPS handleClock]', msg)
-          })
-          gpsCoords = { lat: coords.lat, lng: coords.lng, accuracy: coords.accuracy }
-          setGps(gpsCoords)
-        } catch (gpsErr: any) {
-          const useFallback = confirm(
-            ` GPS tidak bisa didapat.\n\nKlik OK untuk COBA LAGI, atau Cancel untuk batal.`
-          )
-          if (useFallback) {
-            alert('🔄 Mencoba GPS sekali lagi...')
-            try {
-              const { getSmartGps } = await import('@/app/lib/gps-cache')
-              const coords = await getSmartGps({ allowFallback: true })
-              gpsCoords = { lat: coords.lat, lng: coords.lng, accuracy: coords.accuracy }
-              setGps(gpsCoords)
-            } catch {
-              alert('❌ GPS masih gagal.')
-              setOptimisticAction(null)
-              return
-            }
-          } else {
+      // Online path - GPS: selalu ambil yang segar untuk submit,
+      // jangan pakai state gps lama dari awal halaman dibuka.
+      let gpsCoords: any = null
+      try {
+        const { getSmartGps } = await import('@/app/lib/gps-cache')
+        const coords = await getSmartGps({
+          onProgress: (msg) => console.log('[GPS handleClock]', msg),
+          forSubmit: true
+        })
+        gpsCoords = { lat: coords.lat, lng: coords.lng, accuracy: coords.accuracy }
+        setGps(gpsCoords)
+      } catch (gpsErr: any) {
+        const useFallback = confirm(
+          ` GPS tidak bisa didapat.\n\nKlik OK untuk COBA LAGI, atau Cancel untuk batal.`
+        )
+        if (useFallback) {
+          alert('🔄 Mencoba GPS sekali lagi...')
+          try {
+            const { getSmartGps } = await import('@/app/lib/gps-cache')
+            const coords = await getSmartGps({ allowFallback: true, forSubmit: true })
+            gpsCoords = { lat: coords.lat, lng: coords.lng, accuracy: coords.accuracy }
+            setGps(gpsCoords)
+          } catch {
+            alert('❌ GPS masih gagal.')
             setOptimisticAction(null)
             return
           }
+        } else {
+          setOptimisticAction(null)
+          return
         }
       }
       
@@ -1025,7 +1029,7 @@ function AbsensiClockView({ title }: any) {
         const res = await fetch(`/api/attendance/clock-${type}`, {
           method: 'POST', 
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ latitude: gpsCoords!.lat, longitude: gpsCoords!.lng }),
+          body: JSON.stringify({ latitude: gpsCoords!.lat, longitude: gpsCoords!.lng, accuracy: gpsCoords!.accuracy }),
           signal: controller.signal
         })
         clearTimeout(timeoutId)
@@ -1045,7 +1049,7 @@ function AbsensiClockView({ title }: any) {
         try {
           const record = await saveOfflineAttendance(
             type === 'in' ? 'clock_in' : 'clock_out',
-            gpsCoords!.lat, gpsCoords!.lng
+            gpsCoords!.lat, gpsCoords!.lng, gpsCoords!.accuracy
           )
           if (navigator.vibrate) navigator.vibrate([50, 50, 100])
           alert(` Server tidak merespons, data DISIMPAN OFFLINE\n\n⏰ Waktu: ${new Date(record.timestamp).toLocaleString('id-ID')}\n📍 GPS: ${gpsCoords!.lat.toFixed(4)}, ${gpsCoords!.lng.toFixed(4)}\n\n📶 Akan otomatis terkirim saat server pulih.`)

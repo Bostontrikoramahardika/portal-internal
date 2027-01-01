@@ -12,19 +12,7 @@ import {
   formatSiteTime,
   Timezone
 } from '@/app/lib/timezone'
-
-// Hitung jarak antar 2 koordinat (dalam meter)
-function calculateDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const R = 6371000
-  const dLat = (lat2 - lat1) * Math.PI / 180
-  const dLng = (lng2 - lng1) * Math.PI / 180
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-    Math.sin(dLng / 2) * Math.sin(dLng / 2)
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
-  return R * c
-}
+import { calculateDistance, effectiveDistance, sanitizeAccuracy } from '@/app/lib/gps-distance'
 
 export async function POST(request: NextRequest) {
   const token = request.cookies.get('session_token')?.value
@@ -35,7 +23,8 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json()
-    const { latitude, longitude, keterangan, offline_time, is_offline_sync } = body
+    const { latitude, longitude, accuracy, keterangan, offline_time, is_offline_sync } = body
+    const gpsAccuracy = sanitizeAccuracy(accuracy)
 
     if (!latitude || !longitude) {
       return NextResponse.json({ error: 'Lokasi GPS wajib diisi.' }, { status: 400 })
@@ -92,9 +81,10 @@ export async function POST(request: NextRequest) {
         Number(siteConfig.longitude)
       )
 
-      if (distance > siteConfig.radius_meter) {
+      if (effectiveDistance(distance, gpsAccuracy) > siteConfig.radius_meter) {
+        const accInfo = gpsAccuracy > 0 ? ` (akurasi GPS ±${Math.round(gpsAccuracy)}m)` : ''
         return NextResponse.json({
-          error: `Anda berada ${Math.round(distance)}m dari site ${emp.site}. Harus di dalam radius ${siteConfig.radius_meter}m.`
+          error: `Anda berada ${Math.round(distance)}m dari site ${emp.site}${accInfo}. Harus di dalam radius ${siteConfig.radius_meter}m.`
         }, { status: 400 })
       }
     }
@@ -163,6 +153,10 @@ export async function POST(request: NextRequest) {
     }
     if (keterangan) {
       keteranganFinal = keteranganFinal ? `${keteranganFinal} | ${keterangan}` : keterangan
+    }
+    if (gpsAccuracy > 0) {
+      const gpsNote = `[GPS ±${Math.round(gpsAccuracy)}m]`
+      keteranganFinal = keteranganFinal ? `${keteranganFinal} | ${gpsNote}` : gpsNote
     }
 
     // 7. Update attendance dengan clock out
