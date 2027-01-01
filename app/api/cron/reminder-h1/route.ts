@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
 
     const { data: rosters, error: rosterErr } = await supabaseAdmin
       .from("rosters")
-      .select("nrp, shift, tanggal")
+      .select("nrp, shift_code, tanggal")
       .eq("tanggal", tomorrowStr);
 
     if (rosterErr) throw rosterErr;
@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
 
     const { data: employees } = await supabaseAdmin
       .from("employees")
-      .select("nrp, nama_karyawan, nama")
+      .select("nrp, nama")
       .in("nrp", nrps);
 
     const karyawanMap = new Map(
@@ -64,11 +64,11 @@ export async function GET(req: NextRequest) {
         for (const sub of subs) {
           const nama = karyawanMap.get(sub.nrp) || sub.nrp;
           const roster = rosters.find((r: any) => r.nrp === sub.nrp);
-          const shiftRaw = (roster?.shift || "").toUpperCase();
-          const shiftLabel =
-            shiftRaw === "MALAM"
-              ? "Malam (18:00-05:00)"
-              : "Siang (06:00-17:00)";
+          const shiftRaw = (roster?.shift_code || "").toUpperCase();
+          const isMalam = ["MALAM", "NS", "M", "N", "MCK"].includes(shiftRaw);
+          const shiftLabel = isMalam
+            ? "Malam (18:00-05:00)"
+            : "Siang (06:00-17:00)";
 
           const payload = JSON.stringify({
             title: "Reminder Shift Besok",
@@ -102,8 +102,10 @@ export async function GET(req: NextRequest) {
     for (const nrp of nrps) {
       const nama = karyawanMap.get(nrp) || nrp;
       const roster = rosters.find((r: any) => r.nrp === nrp);
-      const shiftRaw = (roster?.shift || "").toUpperCase();
-      const shiftLabel = shiftRaw === "MALAM" ? "Malam" : "Siang";
+      const shiftRaw = (roster?.shift_code || "").toUpperCase();
+      const shiftLabel = ["MALAM", "NS", "M", "N", "MCK"].includes(shiftRaw)
+        ? "Malam"
+        : "Siang";
 
       await supabaseAdmin.from("notifications").insert({
         nrp: nrp,
@@ -128,6 +130,7 @@ export async function GET(req: NextRequest) {
       notifications_created: notifCount,
     });
   } catch (err: any) {
+    console.error("reminder-h1 gagal:", err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
