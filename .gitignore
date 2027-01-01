@@ -52,3 +52,6 @@ imports/
 # file kerja sementara - jangan masuk repo
 rahgarfeh.txt
 struktur-excel.txt
+
+# karantina Doctor lokal (file nyasar hasil mode quarantine)
+.quarantine/

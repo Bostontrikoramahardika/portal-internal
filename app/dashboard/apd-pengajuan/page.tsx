@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 import { useEffect, useMemo, useState } from 'react'
 import StatBanner from '@/app/components/std/StatBanner'
@@ -14,7 +15,9 @@ function headers() {
   try {
     const t = localStorage.getItem('btm_session_token_v1')
     if (t) h['Authorization'] = 'Bearer ' + t
-  } catch {}
+  } catch (err) {
+    logWarn('apd-pengajuan:read-session-token', err)
+  }
   return h
 }
 
@@ -64,7 +67,9 @@ export default function PengajuanAPDPage() {
         const b = await fetch('/api/apd/pengajuan?mode=inbox', { credentials: 'include', headers: headers() }).then((r) => r.json())
         setInbox(b?.rows || [])
       }
-    } catch {}
+    } catch (err) {
+      logWarn('apd-pengajuan:load-inbox', err)
+    }
     setMuat(false)
   }
 

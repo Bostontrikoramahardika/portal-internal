@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 // ═══════════════════════════════════════════════════════════════
 // 📈 LAPORAN PRODUKSI — tampilan meniru sheet Excel "Laporan Produksi":
@@ -21,7 +22,9 @@ function hdr() {
   try {
     const t = localStorage.getItem('btm_session_token_v1')
     if (t) h['Authorization'] = 'Bearer ' + t
-  } catch {}
+  } catch (err) {
+    logWarn('produksi:read-session-token', err)
+  }
   return h
 }
 
@@ -288,7 +291,11 @@ function TabHmOperator() {
       ...days.map((d) => hariPendek(th, bl, d))])
     ws.addRow(['', '', '', '', 'Aktual', 'Charge', 'Total', ...days])
     ws.mergeCells(1, 5, 1, 7)
-    days.forEach((_, i) => { try { ws.mergeCells(1, 8 + i, 1, 8 + i) } catch {} })
+    days.forEach((_, i) => {
+      try { ws.mergeCells(1, 8 + i, 1, 8 + i) } catch (err) {
+        logWarn('produksi:merge-excel-cell', err)
+      }
+    })
     barisTampil.forEach((r, i) => {
       const sel = days.map((day) => {
         const hm = Number(r.hmHari[day]?.hm || 0)

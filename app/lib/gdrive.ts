@@ -38,11 +38,12 @@ export interface UploadResult {
   mimeType: string;
 }
 
-export async function uploadFile(
+async function uploadFileInternal(
   fileName: string,
   mimeType: string,
   buffer: Buffer,
-  folderId?: string
+  folderId: string | undefined,
+  makePublic: boolean
 ): Promise<UploadResult> {
   const drive = getDriveClient();
   const parentFolder = folderId || GDRIVE_FOLDER_ID;
@@ -62,18 +63,22 @@ export async function uploadFile(
     fields: 'id, name, webViewLink, webContentLink, size, mimeType',
   });
 
-  // ✅ AUTO-SHARE: Set file jadi public (anyone with link can view)
-  try {
-    await drive.permissions.create({
-      fileId: response.data.id!,
-      requestBody: {
-        role: 'reader',
-        type: 'anyone',
-      },
-    });
-    console.log('✅ File set to public:', response.data.id);
-  } catch (permErr) {
-    console.error('⚠️ Failed to set public permission:', permErr);
+  // FASE 0 (dokumen 90): file secara default PRIVATE.
+  // Permission publik HANYA dibuat bila pemanggil secara eksplisit
+  // memakai uploadFilePublic() untuk konten non-sensitif.
+  if (makePublic) {
+    try {
+      await drive.permissions.create({
+        fileId: response.data.id!,
+        requestBody: {
+          role: 'reader',
+          type: 'anyone',
+        },
+      });
+      console.log('File set to public (eksplisit):', response.data.id);
+    } catch (permErr) {
+      console.error('Failed to set public permission:', permErr);
+    }
   }
 
   return {
@@ -84,6 +89,36 @@ export async function uploadFile(
     size: response.data.size || '0',
     mimeType: response.data.mimeType!,
   };
+}
+
+/**
+ * Upload file ke Drive secara PRIVATE (default aman).
+ * Catatan: webViewLink yang dikembalikan tetap berupa link Drive,
+ * tetapi file TIDAK bisa dibuka publik — akses harus lewat
+ * route proxy aplikasi yang terautentikasi.
+ */
+export async function uploadFile(
+  fileName: string,
+  mimeType: string,
+  buffer: Buffer,
+  folderId?: string
+): Promise<UploadResult> {
+  return uploadFileInternal(fileName, mimeType, buffer, folderId, false);
+}
+
+/**
+ * Upload file ke Drive sebagai PUBLIK (anyone with link).
+ * HANYA untuk konten non-sensitif yang memang harus bisa dibuka
+ * langsung dari link Drive (partbook, parts-book, gambar catalog).
+ * JANGAN gunakan untuk data pribadi/medis/HR.
+ */
+export async function uploadFilePublic(
+  fileName: string,
+  mimeType: string,
+  buffer: Buffer,
+  folderId?: string
+): Promise<UploadResult> {
+  return uploadFileInternal(fileName, mimeType, buffer, folderId, true);
 }
 
 // ---------- LIST FILES ----------
@@ -276,34 +311,18 @@ export async function uploadMcuFile(params: {
   })
 
   const fileId = uploadRes.data.id!
-  const fileUrl = uploadRes.data.webViewLink || `https://drive.google.com/file/d/${fileId}/view`
+  const fileUrl = `/api/mcu/download/${fileId}`  // FASE 0: lewat proxy terautentikasi, bukan link Drive publik
 
   return { fileId, fileUrl, folderIdKaryawan: karyawanFolderId }
 }
 
 /**
- * Generate temporary view link untuk file MCU.
- * Karyawan akses via app (bukan langsung Drive).
- * Returns: link Google Drive viewer (public jika sudah di-share)
+ * @deprecated FASE 0: fungsi ini TIDAK LAGI membuat file MCU publik.
+ * Mengembalikan path proxy aplikasi (/api/mcu/download/<fileId>) yang
+ * sudah terautentikasi sesi. Dipertahankan agar pemanggil lama tetap jalan.
  */
 export async function getMcuFileViewLink(fileId: string): Promise<string> {
-  const auth = await getOAuth2Client()
-  const drive = google.drive({ version: 'v3', auth })
-
-  // Set permission: anyone with link can view
-  try {
-    await drive.permissions.create({
-      fileId,
-      requestBody: {
-        role: 'reader',
-        type: 'anyone',
-      },
-    })
-  } catch {
-    // Permission mungkin sudah ada, lanjut
-  }
-
-  return `https://drive.google.com/file/d/${fileId}/view`
+  return `/api/mcu/download/${fileId}`
 }
 
 

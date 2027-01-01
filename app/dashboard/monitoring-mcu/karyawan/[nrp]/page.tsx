@@ -4,6 +4,7 @@
 // app/dashboard/monitoring-mcu/karyawan/[nrp]/page.tsx
 import { useState, useEffect, useCallback, use } from 'react'
 import { useRouter } from 'next/navigation'
+import { toMcuDownloadUrl } from '@/app/lib/drive-url'
 import {
   ArrowLeft, User, Building2, Calendar, HeartPulse,
   FileText, CheckCircle, Clock, AlertCircle, XCircle,
@@ -286,7 +287,7 @@ export default function KaryawanMcuTimelinePage({ params }: { params: Promise<{ 
                             </div>
                             {f.followup_file_url && (
                               <a
-                                href={f.followup_file_url}
+                                href={toMcuDownloadUrl(f.followup_file_url)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#003D79] hover:underline"
@@ -307,7 +308,7 @@ export default function KaryawanMcuTimelinePage({ params }: { params: Promise<{ 
                     <div className="mt-4 flex flex-wrap gap-2">
                       {mcu.foto_catatan_url && (
                         <a
-                          href={mcu.foto_catatan_url}
+                          href={toMcuDownloadUrl(mcu.foto_catatan_url)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-100 text-blue-700 rounded-full text-xs font-bold hover:bg-blue-200 transition"

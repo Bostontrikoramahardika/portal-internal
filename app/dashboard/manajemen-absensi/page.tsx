@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 
 import { useState, useEffect, useCallback, useMemo, Fragment } from 'react'
@@ -302,7 +303,9 @@ export default function ManajemenAbsensiPage() {
       })
       if (!res.ok) {
         let pesan = 'Export Matrix gagal'
-        try { const j = await res.json(); if (j?.error) pesan = j.error } catch {}
+        try { const j = await res.json(); if (j?.error) pesan = j.error } catch (err) {
+          logWarn('manajemen-absensi:parse-export-error', err)
+        }
         alert(pesan); return
       }
 

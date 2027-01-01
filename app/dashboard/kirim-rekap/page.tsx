@@ -1,4 +1,5 @@
 'use client'
+import { logError, logWarn } from '@/app/lib/log';
 
 import { useEffect, useMemo, useState } from 'react'
 import StatBanner from '@/app/components/std/StatBanner'
@@ -9,7 +10,9 @@ function hdr() {
   try {
     const t = localStorage.getItem('btm_session_token_v1')
     if (t) h['Authorization'] = 'Bearer ' + t
-  } catch {}
+  } catch (err) {
+    logWarn('kirim-rekap:read-session-token', err)
+  }
   return h
 }
 const rupiah = (n: any) => 'Rp ' + Number(n || 0).toLocaleString('id-ID')
@@ -52,7 +55,9 @@ export default function KirimRekapPage() {
       const p: Record<string, boolean> = {}
       semua.forEach((r) => (p[r.nrp] = true))
       setPilih(p)
-    } catch {}
+    } catch (err) {
+      logError('kirim-rekap:load-rows', err)
+    }
     setMuat(false)
   }
 
@@ -178,7 +183,9 @@ export default function KirimRekapPage() {
     setNominal({})
     setSumberNominal('')
     setAdaNominal(false)
-    try { localStorage.removeItem('btm_rekap_nominal_' + bulan) } catch {}
+    try { localStorage.removeItem('btm_rekap_nominal_' + bulan) } catch (err) {
+      logWarn('kirim-rekap:clear-nominal-storage', err)
+    }
   }
 
   async function kirimRekap() {

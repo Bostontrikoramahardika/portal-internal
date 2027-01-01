@@ -1,4 +1,5 @@
 'use client'
+import { logWarn } from '@/app/lib/log';
 
 
 import { useState, useEffect } from 'react'
@@ -101,7 +102,9 @@ export default function ImportRosterPage() {
       })
       const d = await res.json()
       if (d.ok) setSiteList(d.data || [])
-    } catch {}
+    } catch (err) {
+      logWarn('import-roster:load-site-list', err)
+    }
   }
 
   async function loadCategories() {
@@ -112,7 +115,9 @@ export default function ImportRosterPage() {
       })
       const d = await res.json()
       if (d.ok) setCategories(d.data || [])
-    } catch {}
+    } catch (err) {
+      logWarn('import-roster:load-categories', err)
+    }
   }
 
   async function loadHistory() {
@@ -131,7 +136,9 @@ export default function ImportRosterPage() {
         setHistory(d.data || [])
         setAvailableYears(d.filters?.availableYears || [])
       }
-    } catch {}
+    } catch (err) {
+      logWarn('import-roster:load-history', err)
+    }
     finally { setHistoryLoading(false) }
   }
 
@@ -205,7 +212,9 @@ export default function ImportRosterPage() {
   function handleReset() {
     setStep('upload'); setFile(null); setPreview(null)
     setResult(null); setError(''); setShowAllEmployees(false); setShowAllInvalid(false)
-    try { localStorage.removeItem(ROSTER_TEMP_KEY) } catch {}
+    try { localStorage.removeItem(ROSTER_TEMP_KEY) } catch (err) {
+      logWarn('import-roster:clear-temp-storage', err)
+    }
   }
 
   // ═══════════════════════════════════════

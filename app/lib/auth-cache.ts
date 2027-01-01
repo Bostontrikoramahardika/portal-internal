@@ -1,3 +1,4 @@
+import { logWarn } from './log';
 // ============================================
 // BTM PORTAL - AUTH CACHE HELPER v2.0
 // Simpan session user di localStorage
@@ -105,7 +106,9 @@ export function clearToken(): void {
   if (typeof window === 'undefined') return
   try {
     localStorage.removeItem(CACHE_KEY_TOKEN)
-  } catch {}
+  } catch (err) {
+    logWarn('auth-cache:clear-token', err)
+  }
 }
 
 // ============ CEK VALIDITAS CACHE ============

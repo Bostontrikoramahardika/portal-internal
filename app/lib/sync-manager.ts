@@ -1,3 +1,4 @@
+import { logWarn } from './log';
 // ============================================
 // BTM PORTAL - SYNC MANAGER v2
 // Kelola sinkronisasi data offline → server
@@ -145,7 +146,9 @@ function showSyncNotification(
         icon: '/btm-fix.png',
         tag: 'sync-notification'
       })
-    } catch {}
+    } catch (err) {
+      logWarn('sync-manager:show-notification', err)
+    }
   }
   
   console.log(`${emoji} Sync: ${success} success, ${skipped} skipped, ${rejected} rejected, ${failed} failed`)

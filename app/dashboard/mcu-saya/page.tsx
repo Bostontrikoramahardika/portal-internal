@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 
 import StatBanner from '@/app/components/std/StatBanner'
+import { toMcuDownloadUrl } from '@/app/lib/drive-url'
 import HeroBanner from '@/app/components/ui/HeroBanner'
 interface Finding {
   id: string
@@ -78,7 +79,7 @@ function RujukanCard({ finding }: { finding: Finding }) {
           </span>
         </div>
         <a
-          href={finding.rujukan_file_url!}
+          href={toMcuDownloadUrl(finding.rujukan_file_url)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-center gap-2 py-2.5 bg-[#003d79] text-white rounded-xl font-bold text-sm hover:bg-[#003d79] shadow-md"
@@ -292,7 +293,7 @@ export default function McuSayaPage() {
                 <div className="border-t border-slate-100 p-5 space-y-4">
                   {mcu.foto_catatan_url && (
                     <a
-                      href={mcu.foto_catatan_url}
+                      href={toMcuDownloadUrl(mcu.foto_catatan_url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-2 p-3 bg-[#003D79]/5 rounded-xl text-[#003D79] font-bold text-sm hover:bg-[#003D79]/10 transition-colors"
@@ -332,7 +333,7 @@ export default function McuSayaPage() {
                             {f.followup_file_url && (
                               <div className="p-3 bg-orange-50 rounded-xl border border-orange-200 mb-2">
                                 <div className="text-[9px] font-black uppercase tracking-widest text-orange-500 mb-1">📤 Bukti FU Dikirim</div>
-                                <a href={f.followup_file_url} target="_blank" rel="noopener noreferrer" className="text-xs text-orange-700 font-semibold hover:underline flex items-center gap-1">
+                                <a href={toMcuDownloadUrl(f.followup_file_url)} target="_blank" rel="noopener noreferrer" className="text-xs text-orange-700 font-semibold hover:underline flex items-center gap-1">
                                   <FileText className="w-3 h-3" />
                                   {f.followup_file_name}
                                 </a>

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/app/lib/supabase'
 import { requireAuth } from '@/app/lib/auth'
-import { uploadFile } from '@/app/lib/gdrive'
+import { uploadFilePublic } from '@/app/lib/gdrive'
 
 // Vercel punya limit upload sekitar 4.5MB.
 // Kita pakai 4MB supaya aman di production.
@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
   let driveResult
 
   try {
-    driveResult = await uploadFile(fileName, fileType, buffer)
+    driveResult = await uploadFilePublic(fileName, fileType, buffer)
   } catch (err: any) {
     console.error('GDrive upload error:', err)
 

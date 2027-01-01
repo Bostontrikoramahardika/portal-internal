@@ -1,3 +1,4 @@
+import { logError, logWarn } from '@/app/lib/log';
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 
@@ -19,7 +20,9 @@ export async function GET(request: Request) {
       if (!error && data && data.length > 0) {
         return NextResponse.json({ success: true, key: modelKey, items: data[0].items });
       }
-    } catch (err) {}
+    } catch (err) {
+      logWarn('api/plant/format-inspeksi:get-template', err)
+    }
 
     // 2. Fallback memory atau default items
     if (memoryTemplates[modelKey]) {
@@ -43,7 +46,9 @@ export async function POST(request: Request) {
       await supabase
         .from('inspeksi_templates')
         .upsert([{ template_key, items, updated_at: new Date().toISOString() }], { onConflict: 'template_key' });
-    } catch (err) {}
+    } catch (err) {
+      logError('api/plant/format-inspeksi:upsert-template', err)
+    }
 
     return NextResponse.json({ success: true, message: `Format inspeksi untuk '${template_key}' berhasil disimpan!`, count: items.length });
   } catch (error: any) {
